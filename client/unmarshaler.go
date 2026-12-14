@@ -47,7 +47,7 @@ func UnmarshalAuthenticationCodeType(data json.RawMessage) (AuthenticationCodeTy
         return UnmarshalAuthenticationCodeTypeFirebaseIos(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -84,7 +84,7 @@ func UnmarshalEmailAddressAuthentication(data json.RawMessage) (EmailAddressAuth
         return UnmarshalEmailAddressAuthenticationGoogleId(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -118,7 +118,7 @@ func UnmarshalEmailAddressResetState(data json.RawMessage) (EmailAddressResetSta
         return UnmarshalEmailAddressResetStatePending(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -155,7 +155,7 @@ func UnmarshalRichMessageSource(data json.RawMessage) (RichMessageSource, error)
         return UnmarshalRichMessageSourceHtml(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -222,7 +222,7 @@ func UnmarshalAuthorizationState(data json.RawMessage) (AuthorizationState, erro
         return UnmarshalAuthorizationStateClosed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -256,7 +256,7 @@ func UnmarshalFirebaseDeviceVerificationParameters(data json.RawMessage) (Fireba
         return UnmarshalFirebaseDeviceVerificationParametersPlayIntegrity(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -296,7 +296,7 @@ func UnmarshalInputFile(data json.RawMessage) (InputFile, error) {
         return UnmarshalInputFileGenerated(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -345,7 +345,7 @@ func UnmarshalThumbnailFormat(data json.RawMessage) (ThumbnailFormat, error) {
         return UnmarshalThumbnailFormatWebp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -385,7 +385,7 @@ func UnmarshalMaskPoint(data json.RawMessage) (MaskPoint, error) {
         return UnmarshalMaskPointChin(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -422,7 +422,7 @@ func UnmarshalStickerFormat(data json.RawMessage) (StickerFormat, error) {
         return UnmarshalStickerFormatWebm(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -459,7 +459,7 @@ func UnmarshalStickerType(data json.RawMessage) (StickerType, error) {
         return UnmarshalStickerTypeCustomEmoji(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -496,7 +496,7 @@ func UnmarshalStickerFullType(data json.RawMessage) (StickerFullType, error) {
         return UnmarshalStickerFullTypeCustomEmoji(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -530,7 +530,7 @@ func UnmarshalPollType(data json.RawMessage) (PollType, error) {
         return UnmarshalPollTypeQuiz(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -564,7 +564,7 @@ func UnmarshalInputPollType(data json.RawMessage) (InputPollType, error) {
         return UnmarshalInputPollTypeQuiz(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -610,7 +610,7 @@ func UnmarshalPollVoteRestrictionReason(data json.RawMessage) (PollVoteRestricti
         return UnmarshalPollVoteRestrictionReasonOther(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -662,7 +662,7 @@ func UnmarshalProfileTab(data json.RawMessage) (ProfileTab, error) {
         return UnmarshalProfileTabGifs(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -702,7 +702,7 @@ func UnmarshalUserType(data json.RawMessage) (UserType, error) {
         return UnmarshalUserTypeUnknown(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -739,7 +739,7 @@ func UnmarshalBotCallbackQueryMode(data json.RawMessage) (BotCallbackQueryMode, 
         return UnmarshalBotCallbackQueryModeInline(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -812,7 +812,7 @@ func UnmarshalBotSetting(data json.RawMessage) (BotSetting, error) {
         return UnmarshalBotSettingCallbackQueryMode(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -849,7 +849,7 @@ func UnmarshalBusinessAwayMessageSchedule(data json.RawMessage) (BusinessAwayMes
         return UnmarshalBusinessAwayMessageScheduleCustom(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -883,7 +883,7 @@ func UnmarshalChatPhotoStickerType(data json.RawMessage) (ChatPhotoStickerType, 
         return UnmarshalChatPhotoStickerTypeCustomEmoji(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -923,7 +923,7 @@ func UnmarshalInputChatPhoto(data json.RawMessage) (InputChatPhoto, error) {
         return UnmarshalInputChatPhotoSticker(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -960,7 +960,7 @@ func UnmarshalWebAppOpenMode(data json.RawMessage) (WebAppOpenMode, error) {
         return UnmarshalWebAppOpenModeFullScreen(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -994,7 +994,7 @@ func UnmarshalGiftResalePrice(data json.RawMessage) (GiftResalePrice, error) {
         return UnmarshalGiftResalePriceGram(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1031,7 +1031,7 @@ func UnmarshalGiftPurchaseOfferState(data json.RawMessage) (GiftPurchaseOfferSta
         return UnmarshalGiftPurchaseOfferStateRejected(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1080,7 +1080,7 @@ func UnmarshalGiftOnChainPurchaseOfferState(data json.RawMessage) (GiftOnChainPu
         return UnmarshalGiftOnChainPurchaseOfferStateExpired(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1114,7 +1114,7 @@ func UnmarshalSuggestedPostPrice(data json.RawMessage) (SuggestedPostPrice, erro
         return UnmarshalSuggestedPostPriceGram(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1151,7 +1151,7 @@ func UnmarshalSuggestedPostState(data json.RawMessage) (SuggestedPostState, erro
         return UnmarshalSuggestedPostStateDeclined(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1185,7 +1185,7 @@ func UnmarshalSuggestedPostRefundReason(data json.RawMessage) (SuggestedPostRefu
         return UnmarshalSuggestedPostRefundReasonPaymentRefunded(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1219,7 +1219,7 @@ func UnmarshalStarSubscriptionType(data json.RawMessage) (StarSubscriptionType, 
         return UnmarshalStarSubscriptionTypeBot(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1256,7 +1256,7 @@ func UnmarshalAffiliateType(data json.RawMessage) (AffiliateType, error) {
         return UnmarshalAffiliateTypeChannel(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1293,7 +1293,7 @@ func UnmarshalAffiliateProgramSortOrder(data json.RawMessage) (AffiliateProgramS
         return UnmarshalAffiliateProgramSortOrderRevenue(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1327,7 +1327,7 @@ func UnmarshalCanSendGiftResult(data json.RawMessage) (CanSendGiftResult, error)
         return UnmarshalCanSendGiftResultFail(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1382,7 +1382,7 @@ func UnmarshalUpgradedGiftOrigin(data json.RawMessage) (UpgradedGiftOrigin, erro
         return UnmarshalUpgradedGiftOriginOnChainOffer(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1425,7 +1425,7 @@ func UnmarshalUpgradedGiftAttributeRarity(data json.RawMessage) (UpgradedGiftAtt
         return UnmarshalUpgradedGiftAttributeRarityLegendary(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1459,7 +1459,7 @@ func UnmarshalGiftOnChainSaleTransaction(data json.RawMessage) (GiftOnChainSaleT
         return UnmarshalGiftOnChainSaleTransactionFixedPrice(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1499,7 +1499,7 @@ func UnmarshalCraftGiftResult(data json.RawMessage) (CraftGiftResult, error) {
         return UnmarshalCraftGiftResultFail(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1536,7 +1536,7 @@ func UnmarshalUpgradedGiftAttributeId(data json.RawMessage) (UpgradedGiftAttribu
         return UnmarshalUpgradedGiftAttributeIdBackdrop(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1573,7 +1573,7 @@ func UnmarshalGiftForResaleOrder(data json.RawMessage) (GiftForResaleOrder, erro
         return UnmarshalGiftForResaleOrderNumber(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1607,7 +1607,7 @@ func UnmarshalGiftResaleResult(data json.RawMessage) (GiftResaleResult, error) {
         return UnmarshalGiftResaleResultPriceIncreased(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1641,7 +1641,7 @@ func UnmarshalSentGift(data json.RawMessage) (SentGift, error) {
         return UnmarshalSentGiftUpgraded(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1675,7 +1675,7 @@ func UnmarshalAuctionState(data json.RawMessage) (AuctionState, error) {
         return UnmarshalAuctionStateFinished(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1709,7 +1709,7 @@ func UnmarshalTransactionDirection(data json.RawMessage) (TransactionDirection, 
         return UnmarshalTransactionDirectionOutgoing(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1872,7 +1872,7 @@ func UnmarshalStarTransactionType(data json.RawMessage) (StarTransactionType, er
         return UnmarshalStarTransactionTypeUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1927,7 +1927,7 @@ func UnmarshalTonTransactionType(data json.RawMessage) (TonTransactionType, erro
         return UnmarshalTonTransactionTypeUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1961,7 +1961,7 @@ func UnmarshalTonCenterApiRequestType(data json.RawMessage) (TonCenterApiRequest
         return UnmarshalTonCenterApiRequestTypePost(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -1995,7 +1995,7 @@ func UnmarshalTonWalletTransferReceiver(data json.RawMessage) (TonWalletTransfer
         return UnmarshalTonWalletTransferReceiverAddress(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2029,7 +2029,7 @@ func UnmarshalTonWalletTransactionState(data json.RawMessage) (TonWalletTransact
         return UnmarshalTonWalletTransactionStateFailed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2108,7 +2108,7 @@ func UnmarshalTonWalletTransactionType(data json.RawMessage) (TonWalletTransacti
         return UnmarshalTonWalletTransactionTypeKeyChange(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2145,7 +2145,7 @@ func UnmarshalTonConnectRequestState(data json.RawMessage) (TonConnectRequestSta
         return UnmarshalTonConnectRequestStateRejected(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2185,7 +2185,7 @@ func UnmarshalTonConnectManifest(data json.RawMessage) (TonConnectManifest, erro
         return UnmarshalTonConnectManifestInvalid(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2225,7 +2225,7 @@ func UnmarshalTonConnectSessionState(data json.RawMessage) (TonConnectSessionSta
         return UnmarshalTonConnectSessionStateClosed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2259,7 +2259,7 @@ func UnmarshalTonConnectConnectItem(data json.RawMessage) (TonConnectConnectItem
         return UnmarshalTonConnectConnectItemProof(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2296,7 +2296,7 @@ func UnmarshalActiveStoryState(data json.RawMessage) (ActiveStoryState, error) {
         return UnmarshalActiveStoryStateRead(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2339,7 +2339,7 @@ func UnmarshalGiveawayParticipantStatus(data json.RawMessage) (GiveawayParticipa
         return UnmarshalGiveawayParticipantStatusDisallowedCountry(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2373,7 +2373,7 @@ func UnmarshalGiveawayInfo(data json.RawMessage) (GiveawayInfo, error) {
         return UnmarshalGiveawayInfoCompleted(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2407,7 +2407,7 @@ func UnmarshalGiveawayPrize(data json.RawMessage) (GiveawayPrize, error) {
         return UnmarshalGiveawayPrizeStars(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2444,7 +2444,7 @@ func UnmarshalNotificationSettingsScope(data json.RawMessage) (NotificationSetti
         return UnmarshalNotificationSettingsScopeChannelChats(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2481,7 +2481,7 @@ func UnmarshalReactionNotificationSource(data json.RawMessage) (ReactionNotifica
         return UnmarshalReactionNotificationSourceAll(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2524,7 +2524,7 @@ func UnmarshalCommunityMemberStatus(data json.RawMessage) (CommunityMemberStatus
         return UnmarshalCommunityMemberStatusBanned(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2558,7 +2558,7 @@ func UnmarshalEmojiStatusType(data json.RawMessage) (EmojiStatusType, error) {
         return UnmarshalEmojiStatusTypeUpgradedGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2604,7 +2604,7 @@ func UnmarshalChatMemberStatus(data json.RawMessage) (ChatMemberStatus, error) {
         return UnmarshalChatMemberStatusBanned(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2653,7 +2653,7 @@ func UnmarshalChatMembersFilter(data json.RawMessage) (ChatMembersFilter, error)
         return UnmarshalChatMembersFilterBots(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2705,7 +2705,7 @@ func UnmarshalSupergroupMembersFilter(data json.RawMessage) (SupergroupMembersFi
         return UnmarshalSupergroupMembersFilterBots(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2745,7 +2745,7 @@ func UnmarshalChatJoinResult(data json.RawMessage) (ChatJoinResult, error) {
         return UnmarshalChatJoinResultDeclined(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2782,7 +2782,7 @@ func UnmarshalChatJoinRequestResult(data json.RawMessage) (ChatJoinRequestResult
         return UnmarshalChatJoinRequestResultQueued(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2819,7 +2819,7 @@ func UnmarshalInviteLinkChatType(data json.RawMessage) (InviteLinkChatType, erro
         return UnmarshalInviteLinkChatTypeChannel(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2856,7 +2856,7 @@ func UnmarshalSecretChatState(data json.RawMessage) (SecretChatState, error) {
         return UnmarshalSecretChatStateClosed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2890,7 +2890,7 @@ func UnmarshalMessageSender(data json.RawMessage) (MessageSender, error) {
         return UnmarshalMessageSenderChat(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2933,7 +2933,7 @@ func UnmarshalMessageReadDate(data json.RawMessage) (MessageReadDate, error) {
         return UnmarshalMessageReadDateMyPrivacyRestricted(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -2973,7 +2973,7 @@ func UnmarshalMessageOrigin(data json.RawMessage) (MessageOrigin, error) {
         return UnmarshalMessageOriginChannel(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3010,7 +3010,7 @@ func UnmarshalReactionType(data json.RawMessage) (ReactionType, error) {
         return UnmarshalReactionTypePaid(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3047,7 +3047,7 @@ func UnmarshalPaidReactionType(data json.RawMessage) (PaidReactionType, error) {
         return UnmarshalPaidReactionTypeChat(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3087,7 +3087,7 @@ func UnmarshalMessageTopic(data json.RawMessage) (MessageTopic, error) {
         return UnmarshalMessageTopicSavedMessages(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3121,7 +3121,7 @@ func UnmarshalMessageEffectType(data json.RawMessage) (MessageEffectType, error)
         return UnmarshalMessageEffectTypePremiumSticker(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3155,7 +3155,7 @@ func UnmarshalMessageSendingState(data json.RawMessage) (MessageSendingState, er
         return UnmarshalMessageSendingStateFailed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3189,7 +3189,7 @@ func UnmarshalMessageReplyTo(data json.RawMessage) (MessageReplyTo, error) {
         return UnmarshalMessageReplyToStory(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3229,7 +3229,7 @@ func UnmarshalInputMessageReplyTo(data json.RawMessage) (InputMessageReplyTo, er
         return UnmarshalInputMessageReplyToEphemeralMessage(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3266,7 +3266,7 @@ func UnmarshalNewsfeedItem(data json.RawMessage) (NewsfeedItem, error) {
         return UnmarshalNewsfeedItemInterestCategories(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3318,7 +3318,7 @@ func UnmarshalNewsfeedAction(data json.RawMessage) (NewsfeedAction, error) {
         return UnmarshalNewsfeedActionOpenInstantView(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3385,7 +3385,7 @@ func UnmarshalMessageSource(data json.RawMessage) (MessageSource, error) {
         return UnmarshalMessageSourceOther(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3428,7 +3428,7 @@ func UnmarshalReportSponsoredResult(data json.RawMessage) (ReportSponsoredResult
         return UnmarshalReportSponsoredResultPremiumRequired(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3471,7 +3471,7 @@ func UnmarshalDraftMessageContent(data json.RawMessage) (DraftMessageContent, er
         return UnmarshalDraftMessageContentVoiceNote(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3511,7 +3511,7 @@ func UnmarshalChatType(data json.RawMessage) (ChatType, error) {
         return UnmarshalChatTypeSecret(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3548,7 +3548,7 @@ func UnmarshalChatList(data json.RawMessage) (ChatList, error) {
         return UnmarshalChatListFolder(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3582,7 +3582,7 @@ func UnmarshalChatSource(data json.RawMessage) (ChatSource, error) {
         return UnmarshalChatSourcePublicServiceAnnouncement(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3616,7 +3616,7 @@ func UnmarshalChatAvailableReactions(data json.RawMessage) (ChatAvailableReactio
         return UnmarshalChatAvailableReactionsSome(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3650,7 +3650,7 @@ func UnmarshalPublicChatType(data json.RawMessage) (PublicChatType, error) {
         return UnmarshalPublicChatTypeIsLocationBased(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3699,7 +3699,7 @@ func UnmarshalChatActionBar(data json.RawMessage) (ChatActionBar, error) {
         return UnmarshalChatActionBarBotInvite(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3742,7 +3742,7 @@ func UnmarshalButtonStyle(data json.RawMessage) (ButtonStyle, error) {
         return UnmarshalButtonStyleLink(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3794,7 +3794,7 @@ func UnmarshalKeyboardButtonType(data json.RawMessage) (KeyboardButtonType, erro
         return UnmarshalKeyboardButtonTypeWebApp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3855,7 +3855,7 @@ func UnmarshalInlineKeyboardButtonType(data json.RawMessage) (InlineKeyboardButt
         return UnmarshalInlineKeyboardButtonTypeDisabled(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3889,7 +3889,7 @@ func UnmarshalKeyboardButtonSource(data json.RawMessage) (KeyboardButtonSource, 
         return UnmarshalKeyboardButtonSourceWebApp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3929,7 +3929,7 @@ func UnmarshalReplyMarkup(data json.RawMessage) (ReplyMarkup, error) {
         return UnmarshalReplyMarkupInlineKeyboard(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -3963,7 +3963,7 @@ func UnmarshalLoginUrlInfo(data json.RawMessage) (LoginUrlInfo, error) {
         return UnmarshalLoginUrlInfoRequestConfirmation(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4000,7 +4000,7 @@ func UnmarshalSavedMessagesTopicType(data json.RawMessage) (SavedMessagesTopicTy
         return UnmarshalSavedMessagesTopicTypeSavedFromChat(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4043,7 +4043,7 @@ func UnmarshalBuiltInTheme(data json.RawMessage) (BuiltInTheme, error) {
         return UnmarshalBuiltInThemeArctic(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4077,7 +4077,7 @@ func UnmarshalEmojiType(data json.RawMessage) (EmojiType, error) {
         return UnmarshalEmojiTypeCustomEmoji(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4111,7 +4111,7 @@ func UnmarshalProfileShareTheme(data json.RawMessage) (ProfileShareTheme, error)
         return UnmarshalProfileShareThemeUpgradedGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4145,7 +4145,7 @@ func UnmarshalInputProfileShareTheme(data json.RawMessage) (InputProfileShareThe
         return UnmarshalInputProfileShareThemeUpgradedGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4266,7 +4266,7 @@ func UnmarshalRichText(data json.RawMessage) (RichText, error) {
         return UnmarshalRichTexts(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4303,7 +4303,7 @@ func UnmarshalPageBlockHorizontalAlignment(data json.RawMessage) (PageBlockHoriz
         return UnmarshalPageBlockHorizontalAlignmentRight(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4340,7 +4340,7 @@ func UnmarshalPageBlockVerticalAlignment(data json.RawMessage) (PageBlockVertica
         return UnmarshalPageBlockVerticalAlignmentBottom(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4476,7 +4476,7 @@ func UnmarshalPageBlock(data json.RawMessage) (PageBlock, error) {
         return UnmarshalPageBlockUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4510,7 +4510,7 @@ func UnmarshalLinkPreviewAlbumMedia(data json.RawMessage) (LinkPreviewAlbumMedia
         return UnmarshalLinkPreviewAlbumMediaVideo(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4661,7 +4661,7 @@ func UnmarshalLinkPreviewType(data json.RawMessage) (LinkPreviewType, error) {
         return UnmarshalLinkPreviewTypeWebApp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4695,7 +4695,7 @@ func UnmarshalCollectibleItemType(data json.RawMessage) (CollectibleItemType, er
         return UnmarshalCollectibleItemTypePhoneNumber(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4735,7 +4735,7 @@ func UnmarshalInputCredentials(data json.RawMessage) (InputCredentials, error) {
         return UnmarshalInputCredentialsGooglePay(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4772,7 +4772,7 @@ func UnmarshalPaymentProvider(data json.RawMessage) (PaymentProvider, error) {
         return UnmarshalPaymentProviderOther(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4809,7 +4809,7 @@ func UnmarshalPaymentFormType(data json.RawMessage) (PaymentFormType, error) {
         return UnmarshalPaymentFormTypeStarSubscription(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4843,7 +4843,7 @@ func UnmarshalPaymentReceiptType(data json.RawMessage) (PaymentReceiptType, erro
         return UnmarshalPaymentReceiptTypeStars(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4880,7 +4880,7 @@ func UnmarshalInputInvoice(data json.RawMessage) (InputInvoice, error) {
         return UnmarshalInputInvoiceTelegram(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4920,7 +4920,7 @@ func UnmarshalPaidMedia(data json.RawMessage) (PaidMedia, error) {
         return UnmarshalPaidMediaUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -4987,7 +4987,7 @@ func UnmarshalPassportElementType(data json.RawMessage) (PassportElementType, er
         return UnmarshalPassportElementTypeEmailAddress(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5054,7 +5054,7 @@ func UnmarshalPassportElement(data json.RawMessage) (PassportElement, error) {
         return UnmarshalPassportElementEmailAddress(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5121,7 +5121,7 @@ func UnmarshalInputPassportElement(data json.RawMessage) (InputPassportElement, 
         return UnmarshalInputPassportElementEmailAddress(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5176,7 +5176,7 @@ func UnmarshalPassportElementErrorSource(data json.RawMessage) (PassportElementE
         return UnmarshalPassportElementErrorSourceFiles(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5231,7 +5231,7 @@ func UnmarshalInputPassportElementErrorSource(data json.RawMessage) (InputPasspo
         return UnmarshalInputPassportElementErrorSourceFiles(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5286,7 +5286,7 @@ func UnmarshalPollMedia(data json.RawMessage) (PollMedia, error) {
         return UnmarshalPollMediaVideo(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5647,7 +5647,7 @@ func UnmarshalMessageContent(data json.RawMessage) (MessageContent, error) {
         return UnmarshalMessageUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5684,7 +5684,7 @@ func UnmarshalDateTimePartPrecision(data json.RawMessage) (DateTimePartPrecision
         return UnmarshalDateTimePartPrecisionLong(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5718,7 +5718,7 @@ func UnmarshalDateTimeFormattingType(data json.RawMessage) (DateTimeFormattingTy
         return UnmarshalDateTimeFormattingTypeAbsolute(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5818,7 +5818,7 @@ func UnmarshalTextEntityType(data json.RawMessage) (TextEntityType, error) {
         return UnmarshalTextEntityTypeDateTime(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5855,7 +5855,7 @@ func UnmarshalDiffEntityType(data json.RawMessage) (DiffEntityType, error) {
         return UnmarshalDiffEntityTypeDelete(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5889,7 +5889,7 @@ func UnmarshalInputPaidMediaType(data json.RawMessage) (InputPaidMediaType, erro
         return UnmarshalInputPaidMediaTypeVideo(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5926,7 +5926,7 @@ func UnmarshalMessageSchedulingState(data json.RawMessage) (MessageSchedulingSta
         return UnmarshalMessageSchedulingStateSendWhenVideoProcessed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -5960,7 +5960,7 @@ func UnmarshalMessageSelfDestructType(data json.RawMessage) (MessageSelfDestruct
         return UnmarshalMessageSelfDestructTypeImmediately(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6015,7 +6015,7 @@ func UnmarshalInputPollMedia(data json.RawMessage) (InputPollMedia, error) {
         return UnmarshalInputPollMediaVideo(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6115,7 +6115,7 @@ func UnmarshalInputPageBlock(data json.RawMessage) (InputPageBlock, error) {
         return UnmarshalInputPageBlockButtonRow(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6218,7 +6218,7 @@ func UnmarshalInputMessageContent(data json.RawMessage) (InputMessageContent, er
         return UnmarshalInputMessageForwarded(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6303,7 +6303,7 @@ func UnmarshalSearchMessagesFilter(data json.RawMessage) (SearchMessagesFilter, 
         return UnmarshalSearchMessagesFilterPinned(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6343,7 +6343,7 @@ func UnmarshalSearchMessagesChatTypeFilter(data json.RawMessage) (SearchMessages
         return UnmarshalSearchMessagesChatTypeFilterCommunity(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6377,7 +6377,7 @@ func UnmarshalSearchChatTypeFilter(data json.RawMessage) (SearchChatTypeFilter, 
         return UnmarshalSearchChatTypeFilterChannel(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6450,7 +6450,7 @@ func UnmarshalChatAction(data json.RawMessage) (ChatAction, error) {
         return UnmarshalChatActionCancel(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6496,7 +6496,7 @@ func UnmarshalUserStatus(data json.RawMessage) (UserStatus, error) {
         return UnmarshalUserStatusLastMonth(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6530,7 +6530,7 @@ func UnmarshalEmojiCategorySource(data json.RawMessage) (EmojiCategorySource, er
         return UnmarshalEmojiCategorySourcePremium(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6570,7 +6570,7 @@ func UnmarshalEmojiCategoryType(data json.RawMessage) (EmojiCategoryType, error)
         return UnmarshalEmojiCategoryTypeChatPhoto(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6619,7 +6619,7 @@ func UnmarshalStoryAreaType(data json.RawMessage) (StoryAreaType, error) {
         return UnmarshalStoryAreaTypeUpgradedGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6668,7 +6668,7 @@ func UnmarshalInputStoryAreaType(data json.RawMessage) (InputStoryAreaType, erro
         return UnmarshalInputStoryAreaTypeUpgradedGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6708,7 +6708,7 @@ func UnmarshalStoryContentType(data json.RawMessage) (StoryContentType, error) {
         return UnmarshalStoryContentTypeUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6748,7 +6748,7 @@ func UnmarshalStoryContent(data json.RawMessage) (StoryContent, error) {
         return UnmarshalStoryContentUnsupported(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6782,7 +6782,7 @@ func UnmarshalInputStoryContent(data json.RawMessage) (InputStoryContent, error)
         return UnmarshalInputStoryContentVideo(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6816,7 +6816,7 @@ func UnmarshalStoryList(data json.RawMessage) (StoryList, error) {
         return UnmarshalStoryListArchive(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6850,7 +6850,7 @@ func UnmarshalStoryOrigin(data json.RawMessage) (StoryOrigin, error) {
         return UnmarshalStoryOriginHiddenUser(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6887,7 +6887,7 @@ func UnmarshalStoryInteractionType(data json.RawMessage) (StoryInteractionType, 
         return UnmarshalStoryInteractionTypeRepost(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6921,7 +6921,7 @@ func UnmarshalPublicForward(data json.RawMessage) (PublicForward, error) {
         return UnmarshalPublicForwardStory(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6958,7 +6958,7 @@ func UnmarshalChatBoostSource(data json.RawMessage) (ChatBoostSource, error) {
         return UnmarshalChatBoostSourcePremium(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -6992,7 +6992,7 @@ func UnmarshalResendCodeReason(data json.RawMessage) (ResendCodeReason, error) {
         return UnmarshalResendCodeReasonVerificationFailed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7038,7 +7038,7 @@ func UnmarshalCallDiscardReason(data json.RawMessage) (CallDiscardReason, error)
         return UnmarshalCallDiscardReasonUpgradeToGroupCall(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7072,7 +7072,7 @@ func UnmarshalCallServerType(data json.RawMessage) (CallServerType, error) {
         return UnmarshalCallServerTypeWebrtc(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7106,7 +7106,7 @@ func UnmarshalInputCall(data json.RawMessage) (InputCall, error) {
         return UnmarshalInputCallFromMessage(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7152,7 +7152,7 @@ func UnmarshalCallState(data json.RawMessage) (CallState, error) {
         return UnmarshalCallStateError(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7189,7 +7189,7 @@ func UnmarshalGroupCallVideoQuality(data json.RawMessage) (GroupCallVideoQuality
         return UnmarshalGroupCallVideoQualityFull(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7229,7 +7229,7 @@ func UnmarshalInviteGroupCallParticipantResult(data json.RawMessage) (InviteGrou
         return UnmarshalInviteGroupCallParticipantResultSuccess(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7263,7 +7263,7 @@ func UnmarshalGroupCallDataChannel(data json.RawMessage) (GroupCallDataChannel, 
         return UnmarshalGroupCallDataChannelScreenSharing(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7297,7 +7297,7 @@ func UnmarshalInputGroupCall(data json.RawMessage) (InputGroupCall, error) {
         return UnmarshalInputGroupCallMessage(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7352,7 +7352,7 @@ func UnmarshalCallProblem(data json.RawMessage) (CallProblem, error) {
         return UnmarshalCallProblemPixelatedVideo(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7386,7 +7386,7 @@ func UnmarshalFirebaseAuthenticationSettings(data json.RawMessage) (FirebaseAuth
         return UnmarshalFirebaseAuthenticationSettingsIos(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7423,7 +7423,7 @@ func UnmarshalReactionUnavailabilityReason(data json.RawMessage) (ReactionUnavai
         return UnmarshalReactionUnavailabilityReasonRestricted(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7457,7 +7457,7 @@ func UnmarshalDiceStickers(data json.RawMessage) (DiceStickers, error) {
         return UnmarshalDiceStickersSlotMachine(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7494,7 +7494,7 @@ func UnmarshalSpeechRecognitionResult(data json.RawMessage) (SpeechRecognitionRe
         return UnmarshalSpeechRecognitionResultError(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7534,7 +7534,7 @@ func UnmarshalBotWriteAccessAllowReason(data json.RawMessage) (BotWriteAccessAll
         return UnmarshalBotWriteAccessAllowReasonAcceptedRequest(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7571,7 +7571,7 @@ func UnmarshalTargetChat(data json.RawMessage) (TargetChat, error) {
         return UnmarshalTargetChatInternalLink(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7635,7 +7635,7 @@ func UnmarshalInputInlineQueryResult(data json.RawMessage) (InputInlineQueryResu
         return UnmarshalInputInlineQueryResultVoiceNote(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7699,7 +7699,7 @@ func UnmarshalInlineQueryResult(data json.RawMessage) (InlineQueryResult, error)
         return UnmarshalInlineQueryResultVoiceNote(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7733,7 +7733,7 @@ func UnmarshalInlineQueryResultsButtonType(data json.RawMessage) (InlineQueryRes
         return UnmarshalInlineQueryResultsButtonTypeWebApp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7770,7 +7770,7 @@ func UnmarshalCallbackQueryPayload(data json.RawMessage) (CallbackQueryPayload, 
         return UnmarshalCallbackQueryPayloadGame(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7807,7 +7807,7 @@ func UnmarshalWidgetQueryType(data json.RawMessage) (WidgetQueryType, error) {
         return UnmarshalWidgetQueryTypeSentTransaction(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -7994,7 +7994,7 @@ func UnmarshalChatEventAction(data json.RawMessage) (ChatEventAction, error) {
         return UnmarshalChatEventForumTopicPinned(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8031,7 +8031,7 @@ func UnmarshalLanguagePackStringValue(data json.RawMessage) (LanguagePackStringV
         return UnmarshalLanguagePackStringValueDeleted(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8125,7 +8125,7 @@ func UnmarshalPremiumLimitType(data json.RawMessage) (PremiumLimitType, error) {
         return UnmarshalPremiumLimitTypeCustomTextCompositionStyleCount(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8240,7 +8240,7 @@ func UnmarshalPremiumFeature(data json.RawMessage) (PremiumFeature, error) {
         return UnmarshalPremiumFeatureRichMessages(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8301,7 +8301,7 @@ func UnmarshalBusinessFeature(data json.RawMessage) (BusinessFeature, error) {
         return UnmarshalBusinessFeatureUpgradedStories(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8350,7 +8350,7 @@ func UnmarshalPremiumStoryFeature(data json.RawMessage) (PremiumStoryFeature, er
         return UnmarshalPremiumStoryFeatureVideoQuality(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8396,7 +8396,7 @@ func UnmarshalPremiumSource(data json.RawMessage) (PremiumSource, error) {
         return UnmarshalPremiumSourceSettings(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8445,7 +8445,7 @@ func UnmarshalStorePaymentPurpose(data json.RawMessage) (StorePaymentPurpose, er
         return UnmarshalStorePaymentPurposeGiftedStars(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8479,7 +8479,7 @@ func UnmarshalStoreTransaction(data json.RawMessage) (StoreTransaction, error) {
         return UnmarshalStoreTransactionGooglePlay(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8528,7 +8528,7 @@ func UnmarshalTelegramPaymentPurpose(data json.RawMessage) (TelegramPaymentPurpo
         return UnmarshalTelegramPaymentPurposeJoinChat(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8592,7 +8592,7 @@ func UnmarshalDeviceToken(data json.RawMessage) (DeviceToken, error) {
         return UnmarshalDeviceTokenHuaweiPush(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8629,7 +8629,7 @@ func UnmarshalBackgroundFill(data json.RawMessage) (BackgroundFill, error) {
         return UnmarshalBackgroundFillFreeformGradient(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8669,7 +8669,7 @@ func UnmarshalBackgroundType(data json.RawMessage) (BackgroundType, error) {
         return UnmarshalBackgroundTypeChatTheme(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8706,7 +8706,7 @@ func UnmarshalInputBackground(data json.RawMessage) (InputBackground, error) {
         return UnmarshalInputBackgroundPrevious(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8740,7 +8740,7 @@ func UnmarshalChatTheme(data json.RawMessage) (ChatTheme, error) {
         return UnmarshalChatThemeGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8774,7 +8774,7 @@ func UnmarshalInputChatTheme(data json.RawMessage) (InputChatTheme, error) {
         return UnmarshalInputChatThemeGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8823,7 +8823,7 @@ func UnmarshalCanPostStoryResult(data json.RawMessage) (CanPostStoryResult, erro
         return UnmarshalCanPostStoryResultLiveStoryIsActive(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8857,7 +8857,7 @@ func UnmarshalStartLiveStoryResult(data json.RawMessage) (StartLiveStoryResult, 
         return UnmarshalStartLiveStoryResultFail(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8897,7 +8897,7 @@ func UnmarshalCanTransferOwnershipResult(data json.RawMessage) (CanTransferOwner
         return UnmarshalCanTransferOwnershipResultSessionTooFresh(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8943,7 +8943,7 @@ func UnmarshalCheckChatUsernameResult(data json.RawMessage) (CheckChatUsernameRe
         return UnmarshalCheckChatUsernameResultPublicGroupsUnavailable(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -8980,7 +8980,7 @@ func UnmarshalCheckStickerSetNameResult(data json.RawMessage) (CheckStickerSetNa
         return UnmarshalCheckStickerSetNameResultNameOccupied(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9017,7 +9017,7 @@ func UnmarshalResetPasswordResult(data json.RawMessage) (ResetPasswordResult, er
         return UnmarshalResetPasswordResultDeclined(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9054,7 +9054,7 @@ func UnmarshalMessageFileType(data json.RawMessage) (MessageFileType, error) {
         return UnmarshalMessageFileTypeUnknown(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9226,7 +9226,7 @@ func UnmarshalPushMessageContent(data json.RawMessage) (PushMessageContent, erro
         return UnmarshalPushMessageContentMediaAlbum(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9266,7 +9266,7 @@ func UnmarshalNotificationType(data json.RawMessage) (NotificationType, error) {
         return UnmarshalNotificationTypeNewPushMessage(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9306,7 +9306,7 @@ func UnmarshalNotificationGroupType(data json.RawMessage) (NotificationGroupType
         return UnmarshalNotificationGroupTypeCalls(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9346,7 +9346,7 @@ func UnmarshalOptionValue(data json.RawMessage) (OptionValue, error) {
         return UnmarshalOptionValueString(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9392,7 +9392,7 @@ func UnmarshalJsonValue(data json.RawMessage) (JsonValue, error) {
         return UnmarshalJsonValueObject(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9432,7 +9432,7 @@ func UnmarshalStoryPrivacySettings(data json.RawMessage) (StoryPrivacySettings, 
         return UnmarshalStoryPrivacySettingsSelectedUsers(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9493,7 +9493,7 @@ func UnmarshalUserPrivacySettingRule(data json.RawMessage) (UserPrivacySettingRu
         return UnmarshalUserPrivacySettingRuleRestrictChatMembers(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9563,7 +9563,7 @@ func UnmarshalUserPrivacySetting(data json.RawMessage) (UserPrivacySetting, erro
         return UnmarshalUserPrivacySettingAllowUnpaidMessages(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9603,7 +9603,7 @@ func UnmarshalCanSendMessageToUserResult(data json.RawMessage) (CanSendMessageTo
         return UnmarshalCanSendMessageToUserResultUserRestrictsNewChats(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9637,7 +9637,7 @@ func UnmarshalSessionType(data json.RawMessage) (SessionType, error) {
         return UnmarshalSessionTypeConnectedBot(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9716,7 +9716,7 @@ func UnmarshalSessionDeviceType(data json.RawMessage) (SessionDeviceType, error)
         return UnmarshalSessionDeviceTypeXbox(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9774,7 +9774,7 @@ func UnmarshalReportReason(data json.RawMessage) (ReportReason, error) {
         return UnmarshalReportReasonCustom(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9814,7 +9814,7 @@ func UnmarshalReportChatResult(data json.RawMessage) (ReportChatResult, error) {
         return UnmarshalReportChatResultMessagesRequired(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9851,7 +9851,7 @@ func UnmarshalReportStoryResult(data json.RawMessage) (ReportStoryResult, error)
         return UnmarshalReportStoryResultTextRequired(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -9942,7 +9942,7 @@ func UnmarshalSettingsSection(data json.RawMessage) (SettingsSection, error) {
         return UnmarshalSettingsSectionSendGift(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10150,7 +10150,7 @@ func UnmarshalInternalLinkType(data json.RawMessage) (InternalLinkType, error) {
         return UnmarshalInternalLinkTypeWebApp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10184,7 +10184,7 @@ func UnmarshalBlockList(data json.RawMessage) (BlockList, error) {
         return UnmarshalBlockListStories(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10287,7 +10287,7 @@ func UnmarshalFileType(data json.RawMessage) (FileType, error) {
         return UnmarshalFileTypeWallpaper(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10330,7 +10330,7 @@ func UnmarshalNetworkType(data json.RawMessage) (NetworkType, error) {
         return UnmarshalNetworkTypeOther(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10364,7 +10364,7 @@ func UnmarshalNetworkStatisticsEntry(data json.RawMessage) (NetworkStatisticsEnt
         return UnmarshalNetworkStatisticsEntryCall(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10404,7 +10404,7 @@ func UnmarshalAutosaveSettingsScope(data json.RawMessage) (AutosaveSettingsScope
         return UnmarshalAutosaveSettingsScopeChat(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10438,7 +10438,7 @@ func UnmarshalWebBrowserType(data json.RawMessage) (WebBrowserType, error) {
         return UnmarshalWebBrowserTypeInApp(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10481,7 +10481,7 @@ func UnmarshalConnectionState(data json.RawMessage) (ConnectionState, error) {
         return UnmarshalConnectionStateReady(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10536,7 +10536,7 @@ func UnmarshalTopChatCategory(data json.RawMessage) (TopChatCategory, error) {
         return UnmarshalTopChatCategoryForwardChats(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10576,7 +10576,7 @@ func UnmarshalTMeUrlType(data json.RawMessage) (TMeUrlType, error) {
         return UnmarshalTMeUrlTypeStickerSet(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10658,7 +10658,7 @@ func UnmarshalSuggestedAction(data json.RawMessage) (SuggestedAction, error) {
         return UnmarshalSuggestedActionAddLoginPasskey(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10692,7 +10692,7 @@ func UnmarshalTextParseMode(data json.RawMessage) (TextParseMode, error) {
         return UnmarshalTextParseModeHTML(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10732,7 +10732,7 @@ func UnmarshalProxyType(data json.RawMessage) (ProxyType, error) {
         return UnmarshalProxyTypeWeb(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10766,7 +10766,7 @@ func UnmarshalWebProxyCarrierMessage(data json.RawMessage) (WebProxyCarrierMessa
         return UnmarshalWebProxyCarrierMessageBinary(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10809,7 +10809,7 @@ func UnmarshalWebProxyCarrierError(data json.RawMessage) (WebProxyCarrierError, 
         return UnmarshalWebProxyCarrierErrorRefused(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10846,7 +10846,7 @@ func UnmarshalStatisticalGraph(data json.RawMessage) (StatisticalGraph, error) {
         return UnmarshalStatisticalGraphError(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10880,7 +10880,7 @@ func UnmarshalChatStatisticsObjectType(data json.RawMessage) (ChatStatisticsObje
         return UnmarshalChatStatisticsObjectTypeStory(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10914,7 +10914,7 @@ func UnmarshalChatStatistics(data json.RawMessage) (ChatStatistics, error) {
         return UnmarshalChatStatisticsChannel(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10951,7 +10951,7 @@ func UnmarshalRevenueWithdrawalState(data json.RawMessage) (RevenueWithdrawalSta
         return UnmarshalRevenueWithdrawalStateFailed(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -10994,7 +10994,7 @@ func UnmarshalChatRevenueTransactionType(data json.RawMessage) (ChatRevenueTrans
         return UnmarshalChatRevenueTransactionTypeFragmentRefund(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -11028,7 +11028,7 @@ func UnmarshalVectorPathCommand(data json.RawMessage) (VectorPathCommand, error)
         return UnmarshalVectorPathCommandCubicBezierCurve(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -11077,7 +11077,7 @@ func UnmarshalBotCommandScope(data json.RawMessage) (BotCommandScope, error) {
         return UnmarshalBotCommandScopeChatMember(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -11114,7 +11114,7 @@ func UnmarshalPhoneNumberCodeType(data json.RawMessage) (PhoneNumberCodeType, er
         return UnmarshalPhoneNumberCodeTypeConfirmOwnership(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -11757,7 +11757,7 @@ func UnmarshalUpdate(data json.RawMessage) (Update, error) {
         return UnmarshalUpdatePaidMediaPurchased(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -11794,7 +11794,7 @@ func UnmarshalLogStream(data json.RawMessage) (LogStream, error) {
         return UnmarshalLogStreamEmpty(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -38035,6 +38035,6 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
         return UnmarshalTestVectorStringObject(data)
 
     default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }

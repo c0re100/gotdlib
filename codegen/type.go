@@ -85,11 +85,12 @@ type %s interface {
 		}
 
 		buf.WriteString(fmt.Sprintf(`func (entity *%s) MarshalJSON() ([]byte, error) {
-    entity.meta.Type = entity.GetType()
+    value := *entity
+    value.meta.Type = entity.GetType()
 
     type stub %s
 
-    return json.Marshal((*stub)(entity))
+    return json.Marshal((*stub)(&value))
 }
 
 `, tdlibType.ToGoType(), tdlibType.ToGoType()))

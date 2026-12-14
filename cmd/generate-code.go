@@ -34,7 +34,7 @@ func main() {
 
 	tl, err := os.Open("./data/td_api.tl")
 	if err != nil {
-		log.Fatalf(err.Error())
+		log.Fatal(err)
 		return
 	}
 

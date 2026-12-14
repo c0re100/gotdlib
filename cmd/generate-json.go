@@ -1,3 +1,6 @@
+//go:build ignore
+
+// Run this standalone generator with go run ./cmd/generate-json.go.
 package main
 
 import (

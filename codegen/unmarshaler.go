@@ -41,7 +41,7 @@ func GenerateUnmarshalers(schema *tlparser.Schema, packageName string) []byte {
 		}
 
 		buf.WriteString(`    default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 
@@ -110,7 +110,7 @@ func GenerateUnmarshalers(schema *tlparser.Schema, packageName string) []byte {
 	}
 
 	buf.WriteString(`    default:
-        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: %s", meta.Type)
     }
 }
 `)

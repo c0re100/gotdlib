@@ -1,27 +1,24 @@
 package client
 
 import (
-	"bytes"
-	"context"
 	"errors"
-	"strconv"
 	"sync"
 	"time"
 )
 
-var pendingUpdateType []Type
-
 type Client struct {
-	jsonClient      *JsonClient
-	extraGenerator  ExtraGenerator
-	responses       chan *Response
-	pendingResp     chan *Response
-	listenerStore   *listenerStore
-	catchersStore   *sync.Map
-	successMsgStore *sync.Map
-	updatesTimeout  time.Duration
-	catchTimeout    time.Duration
-	DisablePatch    bool
+	sendRequest    func(Request)
+	extraGenerator ExtraGenerator
+	responses      chan *Response
+	done           chan struct{}
+	listenerStore  listenerStore
+	catchersStore  sync.Map
+	confirmations  messageConfirmations
+	catchTimeout   time.Duration
+	proxies        []*AddProxyRequest
+
+	// Configure with WithoutSendMessagePatch before starting the client.
+	DisablePatch bool
 }
 
 type Option func(*Client)
@@ -40,7 +37,7 @@ func WithCatchTimeout(timeout time.Duration) Option {
 
 func WithProxy(req *AddProxyRequest) Option {
 	return func(client *Client) {
-		client.AddProxy(req)
+		client.proxies = append(client.proxies, req)
 	}
 }
 
@@ -66,198 +63,123 @@ func SetFilePath(path string) {
 	})
 }
 
-// Keep specific update type in memory when listener is not ready.
-func SetPendingUpdateType(update ...Type) {
-	for _, v := range update {
-		pendingUpdateType = append(pendingUpdateType, v)
+func newClient(send func(Request), options ...Option) *Client {
+	client := &Client{
+		sendRequest:    send,
+		extraGenerator: UuidV4Generator(),
+		catchTimeout:   60 * time.Second,
+		responses:      make(chan *Response, 1000),
+		done:           make(chan struct{}),
 	}
+
+	for _, option := range options {
+		option(client)
+	}
+
+	return client
 }
 
 func NewClient(authorizationStateHandler AuthorizationStateHandler, options ...Option) (*Client, error) {
-	client := &Client{
-		jsonClient:      NewJsonClient(),
-		responses:       make(chan *Response, 1000),
-		pendingResp:     make(chan *Response, 1000),
-		listenerStore:   newListenerStore(),
-		catchersStore:   &sync.Map{},
-		successMsgStore: &sync.Map{},
+	transport := NewJsonClient()
+	client := newClient(transport.Send, options...)
+
+	tdlibInstance.addClient(transport.id, client)
+	go client.receiver(transport.id)
+
+	// Proxy requests need a running receiver, but must precede authorization.
+	for _, proxy := range client.proxies {
+		client.AddProxy(proxy)
 	}
+	client.proxies = nil
 
-	client.extraGenerator = UuidV4Generator()
-	client.catchTimeout = 60 * time.Second
-
-	tdlibInstance.addClient(client)
-
-	go client.processPendingResponse()
-	go client.receiver()
-
-	for _, option := range options {
-		go option(client)
-	}
-
-	err := Authorize(client, authorizationStateHandler)
-	if err != nil {
+	if err := Authorize(client, authorizationStateHandler); err != nil {
 		return nil, err
 	}
 
 	return client, nil
 }
 
-func (client *Client) processResponse(response *Response) {
+// processResponse reports whether TDLib has closed the client.
+func (client *Client) processResponse(response *Response) bool {
+	typ, err := UnmarshalType(response.Data)
+
+	// A timeout can unregister a request while delivery is in progress.
+	// Only one sender can claim the buffered channel, and nobody closes it.
 	if response.Extra != "" {
-		value, ok := client.catchersStore.Load(response.Extra)
-		if ok {
+		if value, ok := client.catchersStore.LoadAndDelete(response.Extra); ok {
 			value.(chan *Response) <- response
 		}
 	}
-
-	typ, err := UnmarshalType(response.Data)
 	if err != nil {
-		return
+		return false
 	}
 
-	if !client.DisablePatch && typ.GetType() == (&UpdateMessageSendSucceeded{}).GetType() {
-		sendVal, sOk := client.successMsgStore.Load(typ.(*UpdateMessageSendSucceeded).OldMessageId)
-		if sOk {
-			sendVal.(chan *Response) <- response
-		}
+	if update, ok := typ.(*UpdateMessageSendSucceeded); ok && !client.DisablePatch && update.Message != nil {
+		key := messageKey{update.Message.ChatId, update.OldMessageId}
+		client.confirmations.confirm(key, update.Message.Id)
 	}
 
-	if len(client.listenerStore.Listeners()) == 0 {
-		for _, p := range pendingUpdateType {
-			if typ.GetType() == p.GetType() {
-				client.pendingResp <- response
-			}
-		}
+	closed := false
+	if update, ok := typ.(*UpdateAuthorizationState); ok {
+		_, closed = update.AuthorizationState.(*AuthorizationStateClosed)
 	}
 
-	needGc := false
-	for _, listener := range client.listenerStore.Listeners() {
-		if listener.IsActive() && listener.Updates != nil && typ.GetType() == listener.Filter.GetType() { // All updates go to Updates channel if type == filter
-			// Make some delay to UpdateMessageSendSucceeded listener
-			// This can make UpdateMessageSendSucceeded response later than sendMessage response.
-			// This may help a bot developer to map temporary message id to actual message id easily.
-			// Cause an event listener slower than sendMessage response, so you have enough time to do mapping stuff.
-			if typ.GetType() == (&UpdateMessageSendSucceeded{}).GetType() {
-				go func(listener *Listener, typ Type) {
-					time.Sleep(5 * time.Millisecond)
-					listener.Updates <- typ
-				}(listener, typ)
-			} else {
-				listener.Updates <- typ
-			}
-		} else if listener.IsActive() && listener.RawUpdates != nil { // All updates go to RawUpdates channel if filter is empty
-			listener.RawUpdates <- typ
-		} else if !listener.IsActive() { // GC inactive listener
-			needGc = true
-		}
-	}
-	if needGc {
-		client.listenerStore.gc()
-	}
-
-	if typ.GetType() == TypeUpdateAuthorizationState && typ.(*UpdateAuthorizationState).AuthorizationState.AuthorizationStateType() == TypeAuthorizationStateClosed {
-		close(client.responses)
-	}
+	client.listenerStore.dispatch(typ)
+	return closed
 }
 
-func (client *Client) receiver() {
+func (client *Client) receiver(id int) {
+	defer tdlibInstance.removeClient(id)
+	defer close(client.done)
+
 	for response := range client.responses {
-		client.processResponse(response)
-	}
-}
-
-func (client *Client) processPendingResponse() {
-	// No need to process pending response if no pending list.
-	if len(pendingUpdateType) == 0 {
-		return
-	}
-
-	// Wait for listener to be ready.
-	for {
-		if len(client.listenerStore.Listeners()) > 0 {
-			break
+		if client.processResponse(response) {
+			return
 		}
-		time.Sleep(1 * time.Second)
-	}
-
-	// Start processing pending response
-	for response := range client.pendingResp {
-		client.processResponse(response)
 	}
 }
 
 func (client *Client) Send(req Request) (*Response, error) {
 	req.Extra = client.extraGenerator()
-
 	catcher := make(chan *Response, 1)
 
-	client.catchersStore.Store(req.Extra, catcher)
+	if _, loaded := client.catchersStore.LoadOrStore(req.Extra, catcher); loaded {
+		return nil, errors.New("duplicate request extra")
+	}
+	defer client.catchersStore.CompareAndDelete(req.Extra, catcher)
 
-	defer func() {
-		client.catchersStore.Delete(req.Extra)
-		close(catcher)
-	}()
+	patch := !client.DisablePatch && req.Type == "sendMessage"
+	if patch {
+		client.confirmations.begin()
+		defer client.confirmations.end()
+	}
 
-	client.jsonClient.Send(req)
-
-	ctx, cancel := context.WithTimeout(context.Background(), client.catchTimeout)
-	defer cancel()
+	client.sendRequest(req)
 
 	select {
 	case response := <-catcher:
-		if !client.DisablePatch && response.Type != "error" && req.Type == "sendMessage" {
-			m, err := UnmarshalMessage(response.Data)
-			if err != nil {
-				return nil, err
-			}
-
-			if m.Content.MessageContentType() == "messageText" || m.Content.MessageContentType() == "messageDice" {
-				successCatcher := make(chan *Response, 1)
-				client.successMsgStore.Store(m.Id, successCatcher)
-
-				defer (func() {
-					client.successMsgStore.Delete(m.Id)
-					close(successCatcher)
-				})()
-
-				select {
-				case modResponse := <-successCatcher:
-					m2, err2 := UnmarshalUpdateMessageSendSucceeded(modResponse.Data)
-					if err2 != nil {
-						return response, nil
-					}
-					response.Data = bytes.Replace(response.Data, []byte("\"@type\":\"messageSendingStatePending\""), []byte("\"@type\":\"updateMessageSendSucceeded\""), 1)
-					response.Data = bytes.Replace(response.Data, []byte("\"id\":"+strconv.FormatInt(m.Id, 10)), []byte("\"id\":"+strconv.FormatInt(m2.Message.Id, 10)), 1)
-					return response, nil
-				case <-time.After(1 * time.Second):
-					return response, nil
-				}
-			}
+		if patch && response.Type != "error" {
+			return client.confirmations.patch(response)
 		}
 		return response, nil
-	case <-ctx.Done():
+	case <-time.After(client.catchTimeout):
 		return nil, errors.New("response catching timeout")
 	}
 }
 
 func (client *Client) GetListener() *Listener {
-	listener := &Listener{
-		isActive:   true,
-		RawUpdates: make(chan Type, 1000),
-	}
-	client.listenerStore.Add(listener)
+	listener := &Listener{RawUpdates: make(chan Type, 1000)}
+	client.listenerStore.add(listener)
 
 	return listener
 }
 
 func (client *Client) AddEventReceiver(msgType Type, channelCapacity int) *Listener {
 	listener := &Listener{
-		isActive: true,
-		Updates:  make(chan Type, channelCapacity),
-		Filter:   msgType,
+		Updates: make(chan Type, channelCapacity),
+		Filter:  msgType,
 	}
-	client.listenerStore.Add(listener)
+	client.listenerStore.add(listener)
 
 	return listener
 }

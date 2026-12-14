@@ -18,6 +18,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"maps"
 	"strconv"
 	"sync"
 	"time"
@@ -40,15 +41,22 @@ type tdlib struct {
 	clients map[int]*Client
 }
 
-func (instance *tdlib) addClient(client *Client) {
+func (instance *tdlib) addClient(id int, client *Client) {
 	instance.mu.Lock()
 	defer instance.mu.Unlock()
 
-	instance.clients[client.jsonClient.id] = client
+	instance.clients[id] = client
 
 	instance.once.Do(func() {
 		go instance.receiver()
 	})
+}
+
+func (instance *tdlib) removeClient(id int) {
+	instance.mu.Lock()
+	defer instance.mu.Unlock()
+
+	delete(instance.clients, id)
 }
 
 func (instance *tdlib) getClient(id int) (*Client, error) {
@@ -76,7 +84,10 @@ func (instance *tdlib) receiver() {
 			continue
 		}
 
-		client.responses <- resp
+		select {
+		case client.responses <- resp:
+		case <-client.done:
+		}
 	}
 }
 
@@ -168,10 +179,14 @@ type Request struct {
 }
 
 func (req Request) MarshalJSON() ([]byte, error) {
-	req.Data["@type"] = req.Type
-	req.Data["@extra"] = req.Extra
+	data := maps.Clone(req.Data)
+	if data == nil {
+		data = make(map[string]interface{})
+	}
+	data["@type"] = req.Type
+	data["@extra"] = req.Extra
 
-	return json.Marshal(req.Data)
+	return json.Marshal(data)
 }
 
 type Response struct {
