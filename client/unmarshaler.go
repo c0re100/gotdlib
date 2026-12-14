@@ -720,6 +720,116 @@ func UnmarshalListOfUserType(dataList []json.RawMessage) ([]UserType, error) {
     return list, nil
 }
 
+func UnmarshalBotCallbackQueryMode(data json.RawMessage) (BotCallbackQueryMode, error) {
+    var meta meta
+
+    err := json.Unmarshal(data, &meta)
+    if err != nil {
+        return nil, err
+    }
+
+    switch meta.Type {
+    case TypeBotCallbackQueryModeDefault:
+        return UnmarshalBotCallbackQueryModeDefault(data)
+
+    case TypeBotCallbackQueryModeAuto:
+        return UnmarshalBotCallbackQueryModeAuto(data)
+
+    case TypeBotCallbackQueryModeInline:
+        return UnmarshalBotCallbackQueryModeInline(data)
+
+    default:
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+    }
+}
+
+func UnmarshalListOfBotCallbackQueryMode(dataList []json.RawMessage) ([]BotCallbackQueryMode, error) {
+    list := []BotCallbackQueryMode{}
+
+    for _, data := range dataList {
+        entity, err := UnmarshalBotCallbackQueryMode(data)
+        if err != nil {
+            return nil, err
+        }
+        list = append(list, entity)
+    }
+
+    return list, nil
+}
+
+func UnmarshalBotSetting(data json.RawMessage) (BotSetting, error) {
+    var meta meta
+
+    err := json.Unmarshal(data, &meta)
+    if err != nil {
+        return nil, err
+    }
+
+    switch meta.Type {
+    case TypeBotSettingIsInline:
+        return UnmarshalBotSettingIsInline(data)
+
+    case TypeBotSettingInlineQueryPlaceholder:
+        return UnmarshalBotSettingInlineQueryPlaceholder(data)
+
+    case TypeBotSettingNeedLocation:
+        return UnmarshalBotSettingNeedLocation(data)
+
+    case TypeBotSettingInlineFeedback:
+        return UnmarshalBotSettingInlineFeedback(data)
+
+    case TypeBotSettingCanJoinGroups:
+        return UnmarshalBotSettingCanJoinGroups(data)
+
+    case TypeBotSettingCanReadAllGroupMessages:
+        return UnmarshalBotSettingCanReadAllGroupMessages(data)
+
+    case TypeBotSettingCanConnectToBusiness:
+        return UnmarshalBotSettingCanConnectToBusiness(data)
+
+    case TypeBotSettingCanManageBots:
+        return UnmarshalBotSettingCanManageBots(data)
+
+    case TypeBotSettingSupportsGuestQueries:
+        return UnmarshalBotSettingSupportsGuestQueries(data)
+
+    case TypeBotSettingIsGuard:
+        return UnmarshalBotSettingIsGuard(data)
+
+    case TypeBotSettingHasTopics:
+        return UnmarshalBotSettingHasTopics(data)
+
+    case TypeBotSettingAllowsUsersToCreateTopics:
+        return UnmarshalBotSettingAllowsUsersToCreateTopics(data)
+
+    case TypeBotSettingHasTopicSidebar:
+        return UnmarshalBotSettingHasTopicSidebar(data)
+
+    case TypeBotSettingCanCommunicateWithBots:
+        return UnmarshalBotSettingCanCommunicateWithBots(data)
+
+    case TypeBotSettingCallbackQueryMode:
+        return UnmarshalBotSettingCallbackQueryMode(data)
+
+    default:
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+    }
+}
+
+func UnmarshalListOfBotSetting(dataList []json.RawMessage) ([]BotSetting, error) {
+    list := []BotSetting{}
+
+    for _, data := range dataList {
+        entity, err := UnmarshalBotSetting(data)
+        if err != nil {
+            return nil, err
+        }
+        list = append(list, entity)
+    }
+
+    return list, nil
+}
+
 func UnmarshalBusinessAwayMessageSchedule(data json.RawMessage) (BusinessAwayMessageSchedule, error) {
     var meta meta
 
@@ -930,6 +1040,55 @@ func UnmarshalListOfGiftPurchaseOfferState(dataList []json.RawMessage) ([]GiftPu
 
     for _, data := range dataList {
         entity, err := UnmarshalGiftPurchaseOfferState(data)
+        if err != nil {
+            return nil, err
+        }
+        list = append(list, entity)
+    }
+
+    return list, nil
+}
+
+func UnmarshalGiftOnChainPurchaseOfferState(data json.RawMessage) (GiftOnChainPurchaseOfferState, error) {
+    var meta meta
+
+    err := json.Unmarshal(data, &meta)
+    if err != nil {
+        return nil, err
+    }
+
+    switch meta.Type {
+    case TypeGiftOnChainPurchaseOfferStatePending:
+        return UnmarshalGiftOnChainPurchaseOfferStatePending(data)
+
+    case TypeGiftOnChainPurchaseOfferStateSettled:
+        return UnmarshalGiftOnChainPurchaseOfferStateSettled(data)
+
+    case TypeGiftOnChainPurchaseOfferStateAccepted:
+        return UnmarshalGiftOnChainPurchaseOfferStateAccepted(data)
+
+    case TypeGiftOnChainPurchaseOfferStateCanceling:
+        return UnmarshalGiftOnChainPurchaseOfferStateCanceling(data)
+
+    case TypeGiftOnChainPurchaseOfferStateDeclined:
+        return UnmarshalGiftOnChainPurchaseOfferStateDeclined(data)
+
+    case TypeGiftOnChainPurchaseOfferStateCanceled:
+        return UnmarshalGiftOnChainPurchaseOfferStateCanceled(data)
+
+    case TypeGiftOnChainPurchaseOfferStateExpired:
+        return UnmarshalGiftOnChainPurchaseOfferStateExpired(data)
+
+    default:
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+    }
+}
+
+func UnmarshalListOfGiftOnChainPurchaseOfferState(dataList []json.RawMessage) ([]GiftOnChainPurchaseOfferState, error) {
+    list := []GiftOnChainPurchaseOfferState{}
+
+    for _, data := range dataList {
+        entity, err := UnmarshalGiftOnChainPurchaseOfferState(data)
         if err != nil {
             return nil, err
         }
@@ -1216,6 +1375,12 @@ func UnmarshalUpgradedGiftOrigin(data json.RawMessage) (UpgradedGiftOrigin, erro
     case TypeUpgradedGiftOriginCraft:
         return UnmarshalUpgradedGiftOriginCraft(data)
 
+    case TypeUpgradedGiftOriginOnChainResale:
+        return UnmarshalUpgradedGiftOriginOnChainResale(data)
+
+    case TypeUpgradedGiftOriginOnChainOffer:
+        return UnmarshalUpgradedGiftOriginOnChainOffer(data)
+
     default:
         return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
     }
@@ -1269,6 +1434,40 @@ func UnmarshalListOfUpgradedGiftAttributeRarity(dataList []json.RawMessage) ([]U
 
     for _, data := range dataList {
         entity, err := UnmarshalUpgradedGiftAttributeRarity(data)
+        if err != nil {
+            return nil, err
+        }
+        list = append(list, entity)
+    }
+
+    return list, nil
+}
+
+func UnmarshalGiftOnChainSaleTransaction(data json.RawMessage) (GiftOnChainSaleTransaction, error) {
+    var meta meta
+
+    err := json.Unmarshal(data, &meta)
+    if err != nil {
+        return nil, err
+    }
+
+    switch meta.Type {
+    case TypeGiftOnChainSaleTransactionFragment:
+        return UnmarshalGiftOnChainSaleTransactionFragment(data)
+
+    case TypeGiftOnChainSaleTransactionFixedPrice:
+        return UnmarshalGiftOnChainSaleTransactionFixedPrice(data)
+
+    default:
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+    }
+}
+
+func UnmarshalListOfGiftOnChainSaleTransaction(dataList []json.RawMessage) ([]GiftOnChainSaleTransaction, error) {
+    list := []GiftOnChainSaleTransaction{}
+
+    for _, data := range dataList {
+        entity, err := UnmarshalGiftOnChainSaleTransaction(data)
         if err != nil {
             return nil, err
         }
@@ -1868,6 +2067,42 @@ func UnmarshalTonWalletTransactionType(data json.RawMessage) (TonWalletTransacti
 
     case TypeTonWalletTransactionTypeTelegramGiftTransfer:
         return UnmarshalTonWalletTransactionTypeTelegramGiftTransfer(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftPurchase:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftPurchase(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftSale:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftSale(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftListing:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftListing(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftDelisting:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftDelisting(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferCreation:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferCreation(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferAcceptance:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferAcceptance(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferCancellation:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferCancellation(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferDecline:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferDecline(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferExpiration:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferExpiration(data)
+
+    case TypeTonWalletTransactionTypeStakingDeposit:
+        return UnmarshalTonWalletTransactionTypeStakingDeposit(data)
+
+    case TypeTonWalletTransactionTypeStakingWithdrawal:
+        return UnmarshalTonWalletTransactionTypeStakingWithdrawal(data)
+
+    case TypeTonWalletTransactionTypeStakingWithdrawalRequest:
+        return UnmarshalTonWalletTransactionTypeStakingWithdrawalRequest(data)
 
     case TypeTonWalletTransactionTypeKeyChange:
         return UnmarshalTonWalletTransactionTypeKeyChange(data)
@@ -3012,6 +3247,95 @@ func UnmarshalListOfInputMessageReplyTo(dataList []json.RawMessage) ([]InputMess
     return list, nil
 }
 
+func UnmarshalNewsfeedItem(data json.RawMessage) (NewsfeedItem, error) {
+    var meta meta
+
+    err := json.Unmarshal(data, &meta)
+    if err != nil {
+        return nil, err
+    }
+
+    switch meta.Type {
+    case TypeNewsfeedItemMessage:
+        return UnmarshalNewsfeedItemMessage(data)
+
+    case TypeNewsfeedItemMessageAlbum:
+        return UnmarshalNewsfeedItemMessageAlbum(data)
+
+    case TypeNewsfeedItemInterestCategories:
+        return UnmarshalNewsfeedItemInterestCategories(data)
+
+    default:
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+    }
+}
+
+func UnmarshalListOfNewsfeedItem(dataList []json.RawMessage) ([]NewsfeedItem, error) {
+    list := []NewsfeedItem{}
+
+    for _, data := range dataList {
+        entity, err := UnmarshalNewsfeedItem(data)
+        if err != nil {
+            return nil, err
+        }
+        list = append(list, entity)
+    }
+
+    return list, nil
+}
+
+func UnmarshalNewsfeedAction(data json.RawMessage) (NewsfeedAction, error) {
+    var meta meta
+
+    err := json.Unmarshal(data, &meta)
+    if err != nil {
+        return nil, err
+    }
+
+    switch meta.Type {
+    case TypeNewsfeedActionShareMessage:
+        return UnmarshalNewsfeedActionShareMessage(data)
+
+    case TypeNewsfeedActionCopyMessageLink:
+        return UnmarshalNewsfeedActionCopyMessageLink(data)
+
+    case TypeNewsfeedActionOpenLink:
+        return UnmarshalNewsfeedActionOpenLink(data)
+
+    case TypeNewsfeedActionOpenMedia:
+        return UnmarshalNewsfeedActionOpenMedia(data)
+
+    case TypeNewsfeedActionHideChat:
+        return UnmarshalNewsfeedActionHideChat(data)
+
+    case TypeNewsfeedActionOpenChat:
+        return UnmarshalNewsfeedActionOpenChat(data)
+
+    case TypeNewsfeedActionOpenMessage:
+        return UnmarshalNewsfeedActionOpenMessage(data)
+
+    case TypeNewsfeedActionOpenInstantView:
+        return UnmarshalNewsfeedActionOpenInstantView(data)
+
+    default:
+        return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
+    }
+}
+
+func UnmarshalListOfNewsfeedAction(dataList []json.RawMessage) ([]NewsfeedAction, error) {
+    list := []NewsfeedAction{}
+
+    for _, data := range dataList {
+        entity, err := UnmarshalNewsfeedAction(data)
+        if err != nil {
+            return nil, err
+        }
+        list = append(list, entity)
+    }
+
+    return list, nil
+}
+
 func UnmarshalMessageSource(data json.RawMessage) (MessageSource, error) {
     var meta meta
 
@@ -3050,6 +3374,12 @@ func UnmarshalMessageSource(data json.RawMessage) (MessageSource, error) {
 
     case TypeMessageSourceScreenshot:
         return UnmarshalMessageSourceScreenshot(data)
+
+    case TypeMessageSourceNewsfeed:
+        return UnmarshalMessageSourceNewsfeed(data)
+
+    case TypeMessageSourceStory:
+        return UnmarshalMessageSourceStory(data)
 
     case TypeMessageSourceOther:
         return UnmarshalMessageSourceOther(data)
@@ -3364,6 +3694,9 @@ func UnmarshalChatActionBar(data json.RawMessage) (ChatActionBar, error) {
 
     case TypeChatActionBarJoinRequest:
         return UnmarshalChatActionBarJoinRequest(data)
+
+    case TypeChatActionBarBotInvite:
+        return UnmarshalChatActionBarBotInvite(data)
 
     default:
         return nil, fmt.Errorf("Error unmarshaling. Unknown type: " +  meta.Type)
@@ -4221,6 +4554,9 @@ func UnmarshalLinkPreviewType(data json.RawMessage) (LinkPreviewType, error) {
 
     case TypeLinkPreviewTypeBackground:
         return UnmarshalLinkPreviewTypeBackground(data)
+
+    case TypeLinkPreviewTypeBotInvite:
+        return UnmarshalLinkPreviewTypeBotInvite(data)
 
     case TypeLinkPreviewTypeChannelBoost:
         return UnmarshalLinkPreviewTypeChannelBoost(data)
@@ -5184,6 +5520,9 @@ func UnmarshalMessageContent(data json.RawMessage) (MessageContent, error) {
     case TypeMessageManagedBotCreated:
         return UnmarshalMessageManagedBotCreated(data)
 
+    case TypeMessageBotInvite:
+        return UnmarshalMessageBotInvite(data)
+
     case TypeMessagePaymentSuccessful:
         return UnmarshalMessagePaymentSuccessful(data)
 
@@ -5240,6 +5579,9 @@ func UnmarshalMessageContent(data json.RawMessage) (MessageContent, error) {
 
     case TypeMessageUpgradedGiftPurchaseOfferRejected:
         return UnmarshalMessageUpgradedGiftPurchaseOfferRejected(data)
+
+    case TypeMessageUpgradedGiftOnChainPurchaseOffer:
+        return UnmarshalMessageUpgradedGiftOnChainPurchaseOffer(data)
 
     case TypeMessagePaidMessagesRefunded:
         return UnmarshalMessagePaidMessagesRefunded(data)
@@ -9639,6 +9981,9 @@ func UnmarshalInternalLinkType(data json.RawMessage) (InternalLinkType, error) {
     case TypeInternalLinkTypeBotAddToChannel:
         return UnmarshalInternalLinkTypeBotAddToChannel(data)
 
+    case TypeInternalLinkTypeBotInvite:
+        return UnmarshalInternalLinkTypeBotInvite(data)
+
     case TypeInternalLinkTypeBotStart:
         return UnmarshalInternalLinkTypeBotStart(data)
 
@@ -10895,6 +11240,9 @@ func UnmarshalUpdate(data json.RawMessage) (Update, error) {
     case TypeUpdateChatDraftMessage:
         return UnmarshalUpdateChatDraftMessage(data)
 
+    case TypeUpdateChatTextCompositionParameters:
+        return UnmarshalUpdateChatTextCompositionParameters(data)
+
     case TypeUpdateChatEmojiStatus:
         return UnmarshalUpdateChatEmojiStatus(data)
 
@@ -10943,6 +11291,9 @@ func UnmarshalUpdate(data json.RawMessage) (Update, error) {
     case TypeUpdateChatIsMarkedAsUnread:
         return UnmarshalUpdateChatIsMarkedAsUnread(data)
 
+    case TypeUpdateChatIsMarkedAsSpam:
+        return UnmarshalUpdateChatIsMarkedAsSpam(data)
+
     case TypeUpdateChatViewAsTopics:
         return UnmarshalUpdateChatViewAsTopics(data)
 
@@ -10957,6 +11308,9 @@ func UnmarshalUpdate(data json.RawMessage) (Update, error) {
 
     case TypeUpdateChatFolders:
         return UnmarshalUpdateChatFolders(data)
+
+    case TypeUpdateNewsfeedReadPosition:
+        return UnmarshalUpdateNewsfeedReadPosition(data)
 
     case TypeUpdateChatOnlineMemberCount:
         return UnmarshalUpdateChatOnlineMemberCount(data)
@@ -11357,6 +11711,9 @@ func UnmarshalUpdate(data json.RawMessage) (Update, error) {
     case TypeUpdateNewWidgetCopyQuery:
         return UnmarshalUpdateNewWidgetCopyQuery(data)
 
+    case TypeUpdateNewBotProfileWidgetQuery:
+        return UnmarshalUpdateNewBotProfileWidgetQuery(data)
+
     case TypeUpdateNewShippingQuery:
         return UnmarshalUpdateNewShippingQuery(data)
 
@@ -11729,6 +12086,14 @@ func UnmarshalTextCompositionStyleExample(data json.RawMessage) (*TextCompositio
 
 func UnmarshalTextCompositionStyle(data json.RawMessage) (*TextCompositionStyle, error) {
     var resp TextCompositionStyle
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTextCompositionParameters(data json.RawMessage) (*TextCompositionParameters, error) {
+    var resp TextCompositionParameters
 
     err := json.Unmarshal(data, &resp)
 
@@ -12623,6 +12988,150 @@ func UnmarshalBotAccessSettings(data json.RawMessage) (*BotAccessSettings, error
     return &resp, err
 }
 
+func UnmarshalBotCallbackQueryModeDefault(data json.RawMessage) (*BotCallbackQueryModeDefault, error) {
+    var resp BotCallbackQueryModeDefault
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotCallbackQueryModeAuto(data json.RawMessage) (*BotCallbackQueryModeAuto, error) {
+    var resp BotCallbackQueryModeAuto
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotCallbackQueryModeInline(data json.RawMessage) (*BotCallbackQueryModeInline, error) {
+    var resp BotCallbackQueryModeInline
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingIsInline(data json.RawMessage) (*BotSettingIsInline, error) {
+    var resp BotSettingIsInline
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingInlineQueryPlaceholder(data json.RawMessage) (*BotSettingInlineQueryPlaceholder, error) {
+    var resp BotSettingInlineQueryPlaceholder
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingNeedLocation(data json.RawMessage) (*BotSettingNeedLocation, error) {
+    var resp BotSettingNeedLocation
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingInlineFeedback(data json.RawMessage) (*BotSettingInlineFeedback, error) {
+    var resp BotSettingInlineFeedback
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingCanJoinGroups(data json.RawMessage) (*BotSettingCanJoinGroups, error) {
+    var resp BotSettingCanJoinGroups
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingCanReadAllGroupMessages(data json.RawMessage) (*BotSettingCanReadAllGroupMessages, error) {
+    var resp BotSettingCanReadAllGroupMessages
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingCanConnectToBusiness(data json.RawMessage) (*BotSettingCanConnectToBusiness, error) {
+    var resp BotSettingCanConnectToBusiness
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingCanManageBots(data json.RawMessage) (*BotSettingCanManageBots, error) {
+    var resp BotSettingCanManageBots
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingSupportsGuestQueries(data json.RawMessage) (*BotSettingSupportsGuestQueries, error) {
+    var resp BotSettingSupportsGuestQueries
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingIsGuard(data json.RawMessage) (*BotSettingIsGuard, error) {
+    var resp BotSettingIsGuard
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingHasTopics(data json.RawMessage) (*BotSettingHasTopics, error) {
+    var resp BotSettingHasTopics
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingAllowsUsersToCreateTopics(data json.RawMessage) (*BotSettingAllowsUsersToCreateTopics, error) {
+    var resp BotSettingAllowsUsersToCreateTopics
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingHasTopicSidebar(data json.RawMessage) (*BotSettingHasTopicSidebar, error) {
+    var resp BotSettingHasTopicSidebar
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingCanCommunicateWithBots(data json.RawMessage) (*BotSettingCanCommunicateWithBots, error) {
+    var resp BotSettingCanCommunicateWithBots
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotSettingCallbackQueryMode(data json.RawMessage) (*BotSettingCallbackQueryMode, error) {
+    var resp BotSettingCallbackQueryMode
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalBotVerificationParameters(data json.RawMessage) (*BotVerificationParameters, error) {
     var resp BotVerificationParameters
 
@@ -13033,6 +13542,62 @@ func UnmarshalGiftPurchaseOfferStateAccepted(data json.RawMessage) (*GiftPurchas
 
 func UnmarshalGiftPurchaseOfferStateRejected(data json.RawMessage) (*GiftPurchaseOfferStateRejected, error) {
     var resp GiftPurchaseOfferStateRejected
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStatePending(data json.RawMessage) (*GiftOnChainPurchaseOfferStatePending, error) {
+    var resp GiftOnChainPurchaseOfferStatePending
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStateSettled(data json.RawMessage) (*GiftOnChainPurchaseOfferStateSettled, error) {
+    var resp GiftOnChainPurchaseOfferStateSettled
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStateAccepted(data json.RawMessage) (*GiftOnChainPurchaseOfferStateAccepted, error) {
+    var resp GiftOnChainPurchaseOfferStateAccepted
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStateCanceling(data json.RawMessage) (*GiftOnChainPurchaseOfferStateCanceling, error) {
+    var resp GiftOnChainPurchaseOfferStateCanceling
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStateDeclined(data json.RawMessage) (*GiftOnChainPurchaseOfferStateDeclined, error) {
+    var resp GiftOnChainPurchaseOfferStateDeclined
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStateCanceled(data json.RawMessage) (*GiftOnChainPurchaseOfferStateCanceled, error) {
+    var resp GiftOnChainPurchaseOfferStateCanceled
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferStateExpired(data json.RawMessage) (*GiftOnChainPurchaseOfferStateExpired, error) {
+    var resp GiftOnChainPurchaseOfferStateExpired
 
     err := json.Unmarshal(data, &resp)
 
@@ -13503,6 +14068,22 @@ func UnmarshalUpgradedGiftOriginCraft(data json.RawMessage) (*UpgradedGiftOrigin
     return &resp, err
 }
 
+func UnmarshalUpgradedGiftOriginOnChainResale(data json.RawMessage) (*UpgradedGiftOriginOnChainResale, error) {
+    var resp UpgradedGiftOriginOnChainResale
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalUpgradedGiftOriginOnChainOffer(data json.RawMessage) (*UpgradedGiftOriginOnChainOffer, error) {
+    var resp UpgradedGiftOriginOnChainOffer
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalUpgradedGiftAttributeRarityPerMille(data json.RawMessage) (*UpgradedGiftAttributeRarityPerMille, error) {
     var resp UpgradedGiftAttributeRarityPerMille
 
@@ -13617,6 +14198,46 @@ func UnmarshalUpgradedGiftValueInfo(data json.RawMessage) (*UpgradedGiftValueInf
 
 func UnmarshalUpgradedGiftDepositInfo(data json.RawMessage) (*UpgradedGiftDepositInfo, error) {
     var resp UpgradedGiftDepositInfo
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonSmartContractInitialState(data json.RawMessage) (*TonSmartContractInitialState, error) {
+    var resp TonSmartContractInitialState
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletMessage(data json.RawMessage) (*TonWalletMessage, error) {
+    var resp TonWalletMessage
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainPurchaseOfferTransaction(data json.RawMessage) (*GiftOnChainPurchaseOfferTransaction, error) {
+    var resp GiftOnChainPurchaseOfferTransaction
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainSaleTransactionFragment(data json.RawMessage) (*GiftOnChainSaleTransactionFragment, error) {
+    var resp GiftOnChainSaleTransactionFragment
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalGiftOnChainSaleTransactionFixedPrice(data json.RawMessage) (*GiftOnChainSaleTransactionFixedPrice, error) {
+    var resp GiftOnChainSaleTransactionFixedPrice
 
     err := json.Unmarshal(data, &resp)
 
@@ -14623,6 +15244,22 @@ func UnmarshalTonWalletCard(data json.RawMessage) (*TonWalletCard, error) {
     return &resp, err
 }
 
+func UnmarshalTonWalletStakingInfo(data json.RawMessage) (*TonWalletStakingInfo, error) {
+    var resp TonWalletStakingInfo
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletStakingTransaction(data json.RawMessage) (*TonWalletStakingTransaction, error) {
+    var resp TonWalletStakingTransaction
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalInputTonWalletCardSticker(data json.RawMessage) (*InputTonWalletCardSticker, error) {
     var resp InputTonWalletCardSticker
 
@@ -14681,6 +15318,102 @@ func UnmarshalTonWalletTransactionTypeNftTransfer(data json.RawMessage) (*TonWal
 
 func UnmarshalTonWalletTransactionTypeTelegramGiftTransfer(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftTransfer, error) {
     var resp TonWalletTransactionTypeTelegramGiftTransfer
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftPurchase(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftPurchase, error) {
+    var resp TonWalletTransactionTypeTelegramGiftPurchase
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftSale(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftSale, error) {
+    var resp TonWalletTransactionTypeTelegramGiftSale
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftListing(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftListing, error) {
+    var resp TonWalletTransactionTypeTelegramGiftListing
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftDelisting(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftDelisting, error) {
+    var resp TonWalletTransactionTypeTelegramGiftDelisting
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftOfferCreation(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftOfferCreation, error) {
+    var resp TonWalletTransactionTypeTelegramGiftOfferCreation
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftOfferAcceptance(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftOfferAcceptance, error) {
+    var resp TonWalletTransactionTypeTelegramGiftOfferAcceptance
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftOfferCancellation(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftOfferCancellation, error) {
+    var resp TonWalletTransactionTypeTelegramGiftOfferCancellation
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftOfferDecline(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftOfferDecline, error) {
+    var resp TonWalletTransactionTypeTelegramGiftOfferDecline
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeTelegramGiftOfferExpiration(data json.RawMessage) (*TonWalletTransactionTypeTelegramGiftOfferExpiration, error) {
+    var resp TonWalletTransactionTypeTelegramGiftOfferExpiration
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeStakingDeposit(data json.RawMessage) (*TonWalletTransactionTypeStakingDeposit, error) {
+    var resp TonWalletTransactionTypeStakingDeposit
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeStakingWithdrawal(data json.RawMessage) (*TonWalletTransactionTypeStakingWithdrawal, error) {
+    var resp TonWalletTransactionTypeStakingWithdrawal
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalTonWalletTransactionTypeStakingWithdrawalRequest(data json.RawMessage) (*TonWalletTransactionTypeStakingWithdrawalRequest, error) {
+    var resp TonWalletTransactionTypeStakingWithdrawalRequest
 
     err := json.Unmarshal(data, &resp)
 
@@ -15207,6 +15940,38 @@ func UnmarshalCommunityMemberChats(data json.RawMessage) (*CommunityMemberChats,
     return &resp, err
 }
 
+func UnmarshalCommunityAdministrator(data json.RawMessage) (*CommunityAdministrator, error) {
+    var resp CommunityAdministrator
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalCommunityAdministrators(data json.RawMessage) (*CommunityAdministrators, error) {
+    var resp CommunityAdministrators
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalCommunityBannedMember(data json.RawMessage) (*CommunityBannedMember, error) {
+    var resp CommunityBannedMember
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalCommunityBannedMembers(data json.RawMessage) (*CommunityBannedMembers, error) {
+    var resp CommunityBannedMembers
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalUserRating(data json.RawMessage) (*UserRating, error) {
     var resp UserRating
 
@@ -15273,6 +16038,14 @@ func UnmarshalUsernames(data json.RawMessage) (*Usernames, error) {
 
 func UnmarshalUser(data json.RawMessage) (*User, error) {
     var resp User
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalBotProfileWidget(data json.RawMessage) (*BotProfileWidget, error) {
+    var resp BotProfileWidget
 
     err := json.Unmarshal(data, &resp)
 
@@ -16247,6 +17020,142 @@ func UnmarshalMessageCalendar(data json.RawMessage) (*MessageCalendar, error) {
     return &resp, err
 }
 
+func UnmarshalChatMessageCounts(data json.RawMessage) (*ChatMessageCounts, error) {
+    var resp ChatMessageCounts
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedPosition(data json.RawMessage) (*NewsfeedPosition, error) {
+    var resp NewsfeedPosition
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedItemMessage(data json.RawMessage) (*NewsfeedItemMessage, error) {
+    var resp NewsfeedItemMessage
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedItemMessageAlbum(data json.RawMessage) (*NewsfeedItemMessageAlbum, error) {
+    var resp NewsfeedItemMessageAlbum
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedItemInterestCategories(data json.RawMessage) (*NewsfeedItemInterestCategories, error) {
+    var resp NewsfeedItemInterestCategories
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedRecommendations(data json.RawMessage) (*NewsfeedRecommendations, error) {
+    var resp NewsfeedRecommendations
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedRecommendation(data json.RawMessage) (*NewsfeedRecommendation, error) {
+    var resp NewsfeedRecommendation
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedInterestCategory(data json.RawMessage) (*NewsfeedInterestCategory, error) {
+    var resp NewsfeedInterestCategory
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedInterestCategories(data json.RawMessage) (*NewsfeedInterestCategories, error) {
+    var resp NewsfeedInterestCategories
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionShareMessage(data json.RawMessage) (*NewsfeedActionShareMessage, error) {
+    var resp NewsfeedActionShareMessage
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionCopyMessageLink(data json.RawMessage) (*NewsfeedActionCopyMessageLink, error) {
+    var resp NewsfeedActionCopyMessageLink
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionOpenLink(data json.RawMessage) (*NewsfeedActionOpenLink, error) {
+    var resp NewsfeedActionOpenLink
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionOpenMedia(data json.RawMessage) (*NewsfeedActionOpenMedia, error) {
+    var resp NewsfeedActionOpenMedia
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionHideChat(data json.RawMessage) (*NewsfeedActionHideChat, error) {
+    var resp NewsfeedActionHideChat
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionOpenChat(data json.RawMessage) (*NewsfeedActionOpenChat, error) {
+    var resp NewsfeedActionOpenChat
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionOpenMessage(data json.RawMessage) (*NewsfeedActionOpenMessage, error) {
+    var resp NewsfeedActionOpenMessage
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedActionOpenInstantView(data json.RawMessage) (*NewsfeedActionOpenInstantView, error) {
+    var resp NewsfeedActionOpenInstantView
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalBusinessMessage(data json.RawMessage) (*BusinessMessage, error) {
     var resp BusinessMessage
 
@@ -16343,6 +17252,22 @@ func UnmarshalMessageSourceScreenshot(data json.RawMessage) (*MessageSourceScree
     return &resp, err
 }
 
+func UnmarshalMessageSourceNewsfeed(data json.RawMessage) (*MessageSourceNewsfeed, error) {
+    var resp MessageSourceNewsfeed
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalMessageSourceStory(data json.RawMessage) (*MessageSourceStory, error) {
+    var resp MessageSourceStory
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalMessageSourceOther(data json.RawMessage) (*MessageSourceOther, error) {
     var resp MessageSourceOther
 
@@ -16369,6 +17294,14 @@ func UnmarshalSponsoredMessage(data json.RawMessage) (*SponsoredMessage, error) 
 
 func UnmarshalSponsoredMessages(data json.RawMessage) (*SponsoredMessages, error) {
     var resp SponsoredMessages
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalNewsfeedSponsoredMessages(data json.RawMessage) (*NewsfeedSponsoredMessages, error) {
+    var resp NewsfeedSponsoredMessages
 
     err := json.Unmarshal(data, &resp)
 
@@ -16849,6 +17782,14 @@ func UnmarshalChatActionBarSharePhoneNumber(data json.RawMessage) (*ChatActionBa
 
 func UnmarshalChatActionBarJoinRequest(data json.RawMessage) (*ChatActionBarJoinRequest, error) {
     var resp ChatActionBarJoinRequest
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalChatActionBarBotInvite(data json.RawMessage) (*ChatActionBarBotInvite, error) {
+    var resp ChatActionBarBotInvite
 
     err := json.Unmarshal(data, &resp)
 
@@ -18041,6 +18982,14 @@ func UnmarshalLinkPreviewTypeAudio(data json.RawMessage) (*LinkPreviewTypeAudio,
 
 func UnmarshalLinkPreviewTypeBackground(data json.RawMessage) (*LinkPreviewTypeBackground, error) {
     var resp LinkPreviewTypeBackground
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalLinkPreviewTypeBotInvite(data json.RawMessage) (*LinkPreviewTypeBotInvite, error) {
+    var resp LinkPreviewTypeBotInvite
 
     err := json.Unmarshal(data, &resp)
 
@@ -19855,6 +20804,14 @@ func UnmarshalMessageManagedBotCreated(data json.RawMessage) (*MessageManagedBot
     return &resp, err
 }
 
+func UnmarshalMessageBotInvite(data json.RawMessage) (*MessageBotInvite, error) {
+    var resp MessageBotInvite
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalMessagePaymentSuccessful(data json.RawMessage) (*MessagePaymentSuccessful, error) {
     var resp MessagePaymentSuccessful
 
@@ -20001,6 +20958,14 @@ func UnmarshalMessageUpgradedGiftPurchaseOffer(data json.RawMessage) (*MessageUp
 
 func UnmarshalMessageUpgradedGiftPurchaseOfferRejected(data json.RawMessage) (*MessageUpgradedGiftPurchaseOfferRejected, error) {
     var resp MessageUpgradedGiftPurchaseOfferRejected
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalMessageUpgradedGiftOnChainPurchaseOffer(data json.RawMessage) (*MessageUpgradedGiftOnChainPurchaseOffer, error) {
+    var resp MessageUpgradedGiftOnChainPurchaseOffer
 
     err := json.Unmarshal(data, &resp)
 
@@ -22207,6 +23172,14 @@ func UnmarshalCallServer(data json.RawMessage) (*CallServer, error) {
     return &resp, err
 }
 
+func UnmarshalCallPacketRecoveryModel(data json.RawMessage) (*CallPacketRecoveryModel, error) {
+    var resp CallPacketRecoveryModel
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalCallId(data json.RawMessage) (*CallId, error) {
     var resp CallId
 
@@ -22713,6 +23686,22 @@ func UnmarshalSpeechRecognitionResultError(data json.RawMessage) (*SpeechRecogni
 
 func UnmarshalSpeechRecognitionLanguages(data json.RawMessage) (*SpeechRecognitionLanguages, error) {
     var resp SpeechRecognitionLanguages
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalSpeechRecognitionModel(data json.RawMessage) (*SpeechRecognitionModel, error) {
+    var resp SpeechRecognitionModel
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalSpeechRecognitionModels(data json.RawMessage) (*SpeechRecognitionModels, error) {
+    var resp SpeechRecognitionModels
 
     err := json.Unmarshal(data, &resp)
 
@@ -26351,6 +27340,14 @@ func UnmarshalInternalLinkTypeBotAddToChannel(data json.RawMessage) (*InternalLi
     return &resp, err
 }
 
+func UnmarshalInternalLinkTypeBotInvite(data json.RawMessage) (*InternalLinkTypeBotInvite, error) {
+    var resp InternalLinkTypeBotInvite
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalInternalLinkTypeBotStart(data json.RawMessage) (*InternalLinkTypeBotStart, error) {
     var resp InternalLinkTypeBotStart
 
@@ -28391,6 +29388,14 @@ func UnmarshalUpdateChatDraftMessage(data json.RawMessage) (*UpdateChatDraftMess
     return &resp, err
 }
 
+func UnmarshalUpdateChatTextCompositionParameters(data json.RawMessage) (*UpdateChatTextCompositionParameters, error) {
+    var resp UpdateChatTextCompositionParameters
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalUpdateChatEmojiStatus(data json.RawMessage) (*UpdateChatEmojiStatus, error) {
     var resp UpdateChatEmojiStatus
 
@@ -28519,6 +29524,14 @@ func UnmarshalUpdateChatIsMarkedAsUnread(data json.RawMessage) (*UpdateChatIsMar
     return &resp, err
 }
 
+func UnmarshalUpdateChatIsMarkedAsSpam(data json.RawMessage) (*UpdateChatIsMarkedAsSpam, error) {
+    var resp UpdateChatIsMarkedAsSpam
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalUpdateChatViewAsTopics(data json.RawMessage) (*UpdateChatViewAsTopics, error) {
     var resp UpdateChatViewAsTopics
 
@@ -28553,6 +29566,14 @@ func UnmarshalUpdateChatHasWelcomeMessages(data json.RawMessage) (*UpdateChatHas
 
 func UnmarshalUpdateChatFolders(data json.RawMessage) (*UpdateChatFolders, error) {
     var resp UpdateChatFolders
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
+func UnmarshalUpdateNewsfeedReadPosition(data json.RawMessage) (*UpdateNewsfeedReadPosition, error) {
+    var resp UpdateNewsfeedReadPosition
 
     err := json.Unmarshal(data, &resp)
 
@@ -29623,6 +30644,14 @@ func UnmarshalUpdateNewWidgetCopyQuery(data json.RawMessage) (*UpdateNewWidgetCo
     return &resp, err
 }
 
+func UnmarshalUpdateNewBotProfileWidgetQuery(data json.RawMessage) (*UpdateNewBotProfileWidgetQuery, error) {
+    var resp UpdateNewBotProfileWidgetQuery
+
+    err := json.Unmarshal(data, &resp)
+
+    return &resp, err
+}
+
 func UnmarshalUpdateNewShippingQuery(data json.RawMessage) (*UpdateNewShippingQuery, error) {
     var resp UpdateNewShippingQuery
 
@@ -29961,6 +30990,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeTextCompositionStyle:
         return UnmarshalTextCompositionStyle(data)
 
+    case TypeTextCompositionParameters:
+        return UnmarshalTextCompositionParameters(data)
+
     case TypeTermsOfService:
         return UnmarshalTermsOfService(data)
 
@@ -30294,6 +31326,60 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeBotAccessSettings:
         return UnmarshalBotAccessSettings(data)
 
+    case TypeBotCallbackQueryModeDefault:
+        return UnmarshalBotCallbackQueryModeDefault(data)
+
+    case TypeBotCallbackQueryModeAuto:
+        return UnmarshalBotCallbackQueryModeAuto(data)
+
+    case TypeBotCallbackQueryModeInline:
+        return UnmarshalBotCallbackQueryModeInline(data)
+
+    case TypeBotSettingIsInline:
+        return UnmarshalBotSettingIsInline(data)
+
+    case TypeBotSettingInlineQueryPlaceholder:
+        return UnmarshalBotSettingInlineQueryPlaceholder(data)
+
+    case TypeBotSettingNeedLocation:
+        return UnmarshalBotSettingNeedLocation(data)
+
+    case TypeBotSettingInlineFeedback:
+        return UnmarshalBotSettingInlineFeedback(data)
+
+    case TypeBotSettingCanJoinGroups:
+        return UnmarshalBotSettingCanJoinGroups(data)
+
+    case TypeBotSettingCanReadAllGroupMessages:
+        return UnmarshalBotSettingCanReadAllGroupMessages(data)
+
+    case TypeBotSettingCanConnectToBusiness:
+        return UnmarshalBotSettingCanConnectToBusiness(data)
+
+    case TypeBotSettingCanManageBots:
+        return UnmarshalBotSettingCanManageBots(data)
+
+    case TypeBotSettingSupportsGuestQueries:
+        return UnmarshalBotSettingSupportsGuestQueries(data)
+
+    case TypeBotSettingIsGuard:
+        return UnmarshalBotSettingIsGuard(data)
+
+    case TypeBotSettingHasTopics:
+        return UnmarshalBotSettingHasTopics(data)
+
+    case TypeBotSettingAllowsUsersToCreateTopics:
+        return UnmarshalBotSettingAllowsUsersToCreateTopics(data)
+
+    case TypeBotSettingHasTopicSidebar:
+        return UnmarshalBotSettingHasTopicSidebar(data)
+
+    case TypeBotSettingCanCommunicateWithBots:
+        return UnmarshalBotSettingCanCommunicateWithBots(data)
+
+    case TypeBotSettingCallbackQueryMode:
+        return UnmarshalBotSettingCallbackQueryMode(data)
+
     case TypeBotVerificationParameters:
         return UnmarshalBotVerificationParameters(data)
 
@@ -30449,6 +31535,27 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeGiftPurchaseOfferStateRejected:
         return UnmarshalGiftPurchaseOfferStateRejected(data)
+
+    case TypeGiftOnChainPurchaseOfferStatePending:
+        return UnmarshalGiftOnChainPurchaseOfferStatePending(data)
+
+    case TypeGiftOnChainPurchaseOfferStateSettled:
+        return UnmarshalGiftOnChainPurchaseOfferStateSettled(data)
+
+    case TypeGiftOnChainPurchaseOfferStateAccepted:
+        return UnmarshalGiftOnChainPurchaseOfferStateAccepted(data)
+
+    case TypeGiftOnChainPurchaseOfferStateCanceling:
+        return UnmarshalGiftOnChainPurchaseOfferStateCanceling(data)
+
+    case TypeGiftOnChainPurchaseOfferStateDeclined:
+        return UnmarshalGiftOnChainPurchaseOfferStateDeclined(data)
+
+    case TypeGiftOnChainPurchaseOfferStateCanceled:
+        return UnmarshalGiftOnChainPurchaseOfferStateCanceled(data)
+
+    case TypeGiftOnChainPurchaseOfferStateExpired:
+        return UnmarshalGiftOnChainPurchaseOfferStateExpired(data)
 
     case TypeSuggestedPostPriceStar:
         return UnmarshalSuggestedPostPriceStar(data)
@@ -30624,6 +31731,12 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeUpgradedGiftOriginCraft:
         return UnmarshalUpgradedGiftOriginCraft(data)
 
+    case TypeUpgradedGiftOriginOnChainResale:
+        return UnmarshalUpgradedGiftOriginOnChainResale(data)
+
+    case TypeUpgradedGiftOriginOnChainOffer:
+        return UnmarshalUpgradedGiftOriginOnChainOffer(data)
+
     case TypeUpgradedGiftAttributeRarityPerMille:
         return UnmarshalUpgradedGiftAttributeRarityPerMille(data)
 
@@ -30668,6 +31781,21 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeUpgradedGiftDepositInfo:
         return UnmarshalUpgradedGiftDepositInfo(data)
+
+    case TypeTonSmartContractInitialState:
+        return UnmarshalTonSmartContractInitialState(data)
+
+    case TypeTonWalletMessage:
+        return UnmarshalTonWalletMessage(data)
+
+    case TypeGiftOnChainPurchaseOfferTransaction:
+        return UnmarshalGiftOnChainPurchaseOfferTransaction(data)
+
+    case TypeGiftOnChainSaleTransactionFragment:
+        return UnmarshalGiftOnChainSaleTransactionFragment(data)
+
+    case TypeGiftOnChainSaleTransactionFixedPrice:
+        return UnmarshalGiftOnChainSaleTransactionFixedPrice(data)
 
     case TypeUpgradeGiftResult:
         return UnmarshalUpgradeGiftResult(data)
@@ -31044,6 +32172,12 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeTonWalletCard:
         return UnmarshalTonWalletCard(data)
 
+    case TypeTonWalletStakingInfo:
+        return UnmarshalTonWalletStakingInfo(data)
+
+    case TypeTonWalletStakingTransaction:
+        return UnmarshalTonWalletStakingTransaction(data)
+
     case TypeInputTonWalletCardSticker:
         return UnmarshalInputTonWalletCardSticker(data)
 
@@ -31067,6 +32201,42 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeTonWalletTransactionTypeTelegramGiftTransfer:
         return UnmarshalTonWalletTransactionTypeTelegramGiftTransfer(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftPurchase:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftPurchase(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftSale:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftSale(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftListing:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftListing(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftDelisting:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftDelisting(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferCreation:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferCreation(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferAcceptance:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferAcceptance(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferCancellation:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferCancellation(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferDecline:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferDecline(data)
+
+    case TypeTonWalletTransactionTypeTelegramGiftOfferExpiration:
+        return UnmarshalTonWalletTransactionTypeTelegramGiftOfferExpiration(data)
+
+    case TypeTonWalletTransactionTypeStakingDeposit:
+        return UnmarshalTonWalletTransactionTypeStakingDeposit(data)
+
+    case TypeTonWalletTransactionTypeStakingWithdrawal:
+        return UnmarshalTonWalletTransactionTypeStakingWithdrawal(data)
+
+    case TypeTonWalletTransactionTypeStakingWithdrawalRequest:
+        return UnmarshalTonWalletTransactionTypeStakingWithdrawalRequest(data)
 
     case TypeTonWalletTransactionTypeKeyChange:
         return UnmarshalTonWalletTransactionTypeKeyChange(data)
@@ -31263,6 +32433,18 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeCommunityMemberChats:
         return UnmarshalCommunityMemberChats(data)
 
+    case TypeCommunityAdministrator:
+        return UnmarshalCommunityAdministrator(data)
+
+    case TypeCommunityAdministrators:
+        return UnmarshalCommunityAdministrators(data)
+
+    case TypeCommunityBannedMember:
+        return UnmarshalCommunityBannedMember(data)
+
+    case TypeCommunityBannedMembers:
+        return UnmarshalCommunityBannedMembers(data)
+
     case TypeUserRating:
         return UnmarshalUserRating(data)
 
@@ -31289,6 +32471,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeUser:
         return UnmarshalUser(data)
+
+    case TypeBotProfileWidget:
+        return UnmarshalBotProfileWidget(data)
 
     case TypeBotInfo:
         return UnmarshalBotInfo(data)
@@ -31653,6 +32838,57 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeMessageCalendar:
         return UnmarshalMessageCalendar(data)
 
+    case TypeChatMessageCounts:
+        return UnmarshalChatMessageCounts(data)
+
+    case TypeNewsfeedPosition:
+        return UnmarshalNewsfeedPosition(data)
+
+    case TypeNewsfeedItemMessage:
+        return UnmarshalNewsfeedItemMessage(data)
+
+    case TypeNewsfeedItemMessageAlbum:
+        return UnmarshalNewsfeedItemMessageAlbum(data)
+
+    case TypeNewsfeedItemInterestCategories:
+        return UnmarshalNewsfeedItemInterestCategories(data)
+
+    case TypeNewsfeedRecommendations:
+        return UnmarshalNewsfeedRecommendations(data)
+
+    case TypeNewsfeedRecommendation:
+        return UnmarshalNewsfeedRecommendation(data)
+
+    case TypeNewsfeedInterestCategory:
+        return UnmarshalNewsfeedInterestCategory(data)
+
+    case TypeNewsfeedInterestCategories:
+        return UnmarshalNewsfeedInterestCategories(data)
+
+    case TypeNewsfeedActionShareMessage:
+        return UnmarshalNewsfeedActionShareMessage(data)
+
+    case TypeNewsfeedActionCopyMessageLink:
+        return UnmarshalNewsfeedActionCopyMessageLink(data)
+
+    case TypeNewsfeedActionOpenLink:
+        return UnmarshalNewsfeedActionOpenLink(data)
+
+    case TypeNewsfeedActionOpenMedia:
+        return UnmarshalNewsfeedActionOpenMedia(data)
+
+    case TypeNewsfeedActionHideChat:
+        return UnmarshalNewsfeedActionHideChat(data)
+
+    case TypeNewsfeedActionOpenChat:
+        return UnmarshalNewsfeedActionOpenChat(data)
+
+    case TypeNewsfeedActionOpenMessage:
+        return UnmarshalNewsfeedActionOpenMessage(data)
+
+    case TypeNewsfeedActionOpenInstantView:
+        return UnmarshalNewsfeedActionOpenInstantView(data)
+
     case TypeBusinessMessage:
         return UnmarshalBusinessMessage(data)
 
@@ -31689,6 +32925,12 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeMessageSourceScreenshot:
         return UnmarshalMessageSourceScreenshot(data)
 
+    case TypeMessageSourceNewsfeed:
+        return UnmarshalMessageSourceNewsfeed(data)
+
+    case TypeMessageSourceStory:
+        return UnmarshalMessageSourceStory(data)
+
     case TypeMessageSourceOther:
         return UnmarshalMessageSourceOther(data)
 
@@ -31700,6 +32942,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeSponsoredMessages:
         return UnmarshalSponsoredMessages(data)
+
+    case TypeNewsfeedSponsoredMessages:
+        return UnmarshalNewsfeedSponsoredMessages(data)
 
     case TypeSponsoredChat:
         return UnmarshalSponsoredChat(data)
@@ -31880,6 +33125,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeChatActionBarJoinRequest:
         return UnmarshalChatActionBarJoinRequest(data)
+
+    case TypeChatActionBarBotInvite:
+        return UnmarshalChatActionBarBotInvite(data)
 
     case TypeButtonStyleDefault:
         return UnmarshalButtonStyleDefault(data)
@@ -32327,6 +33575,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeLinkPreviewTypeBackground:
         return UnmarshalLinkPreviewTypeBackground(data)
+
+    case TypeLinkPreviewTypeBotInvite:
+        return UnmarshalLinkPreviewTypeBotInvite(data)
 
     case TypeLinkPreviewTypeChannelBoost:
         return UnmarshalLinkPreviewTypeChannelBoost(data)
@@ -33006,6 +34257,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeMessageManagedBotCreated:
         return UnmarshalMessageManagedBotCreated(data)
 
+    case TypeMessageBotInvite:
+        return UnmarshalMessageBotInvite(data)
+
     case TypeMessagePaymentSuccessful:
         return UnmarshalMessagePaymentSuccessful(data)
 
@@ -33062,6 +34316,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeMessageUpgradedGiftPurchaseOfferRejected:
         return UnmarshalMessageUpgradedGiftPurchaseOfferRejected(data)
+
+    case TypeMessageUpgradedGiftOnChainPurchaseOffer:
+        return UnmarshalMessageUpgradedGiftOnChainPurchaseOffer(data)
 
     case TypeMessagePaidMessagesRefunded:
         return UnmarshalMessagePaidMessagesRefunded(data)
@@ -33888,6 +35145,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeCallServer:
         return UnmarshalCallServer(data)
 
+    case TypeCallPacketRecoveryModel:
+        return UnmarshalCallPacketRecoveryModel(data)
+
     case TypeCallId:
         return UnmarshalCallId(data)
 
@@ -34079,6 +35339,12 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeSpeechRecognitionLanguages:
         return UnmarshalSpeechRecognitionLanguages(data)
+
+    case TypeSpeechRecognitionModel:
+        return UnmarshalSpeechRecognitionModel(data)
+
+    case TypeSpeechRecognitionModels:
+        return UnmarshalSpeechRecognitionModels(data)
 
     case TypeBusinessConnection:
         return UnmarshalBusinessConnection(data)
@@ -35442,6 +36708,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeInternalLinkTypeBotAddToChannel:
         return UnmarshalInternalLinkTypeBotAddToChannel(data)
 
+    case TypeInternalLinkTypeBotInvite:
+        return UnmarshalInternalLinkTypeBotInvite(data)
+
     case TypeInternalLinkTypeBotStart:
         return UnmarshalInternalLinkTypeBotStart(data)
 
@@ -36207,6 +37476,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeUpdateChatDraftMessage:
         return UnmarshalUpdateChatDraftMessage(data)
 
+    case TypeUpdateChatTextCompositionParameters:
+        return UnmarshalUpdateChatTextCompositionParameters(data)
+
     case TypeUpdateChatEmojiStatus:
         return UnmarshalUpdateChatEmojiStatus(data)
 
@@ -36255,6 +37527,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
     case TypeUpdateChatIsMarkedAsUnread:
         return UnmarshalUpdateChatIsMarkedAsUnread(data)
 
+    case TypeUpdateChatIsMarkedAsSpam:
+        return UnmarshalUpdateChatIsMarkedAsSpam(data)
+
     case TypeUpdateChatViewAsTopics:
         return UnmarshalUpdateChatViewAsTopics(data)
 
@@ -36269,6 +37544,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeUpdateChatFolders:
         return UnmarshalUpdateChatFolders(data)
+
+    case TypeUpdateNewsfeedReadPosition:
+        return UnmarshalUpdateNewsfeedReadPosition(data)
 
     case TypeUpdateChatOnlineMemberCount:
         return UnmarshalUpdateChatOnlineMemberCount(data)
@@ -36668,6 +37946,9 @@ func UnmarshalType(data json.RawMessage) (Type, error) {
 
     case TypeUpdateNewWidgetCopyQuery:
         return UnmarshalUpdateNewWidgetCopyQuery(data)
+
+    case TypeUpdateNewBotProfileWidgetQuery:
+        return UnmarshalUpdateNewBotProfileWidgetQuery(data)
 
     case TypeUpdateNewShippingQuery:
         return UnmarshalUpdateNewShippingQuery(data)
